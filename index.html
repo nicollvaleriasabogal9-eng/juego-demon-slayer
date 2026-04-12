@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mockup Grid</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="pantalla-login">
+  <h1 class="brand-title">Demon Slayer</h1>
+  <p class="brand-sub">Kimetsu no Yaiba — Juego de Memoria</p>
+
+
+  <div class="gato-wrap">
+    <div class="gato" id="gato-login">
+  
+      <div class="g-cuerpo">
+        <div class="g-mancha-c1"></div>
+        <div class="g-mancha-c2"></div>
+        <div class="g-pecho"><span class="g-pecho-simbolo">⊕</span></div>
+        <div class="g-pata g-pata-izq"></div>
+        <div class="g-pata g-pata-der"></div>
+      </div>
+    
+      <div class="g-cola"><div class="g-cola-mancha"></div></div>
+    
+      <div class="g-cabeza">
+        <div class="g-cab-m1"></div>
+        <div class="g-cab-m2"></div>
+        <div class="g-oreja g-oreja-izq"></div>
+        <div class="g-oreja g-oreja-der"></div>
+        <div class="g-ojo g-ojo-izq"></div>
+        <div class="g-ojo g-ojo-der"></div>
+        <div class="g-nariz"></div>
+        <div class="g-bigote g-bw-izq1"></div>
+        <div class="g-bigote g-bw-izq2"></div>
+        <div class="g-bigote g-bw-der1"></div>
+        <div class="g-bigote g-bw-der2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div id="formulario-login">
+      <h2>Iniciar sesión</h2>
+      <input type="text"     id="input-usuario"   placeholder="Nombre de usuario">
+      <input type="password" id="input-contrasena" placeholder="Contraseña">
+      <p class="error-msg" id="error-login"></p>
+      <button class="btn-primary" id="btn-login">Entrar al Juego</button>
+      <p>¿No tienes cuenta? <span class="link-toggle" id="ir-registro">Regístrate aquí</span></p>
+    </div>
+    <div id="formulario-registro" style="display:none;">
+      <h2>Crear cuenta</h2>
+      <input type="text"     id="reg-usuario"   placeholder="Nombre de usuario">
+      <input type="password" id="reg-contrasena" placeholder="Contraseña">
+      <p class="error-msg" id="error-registro"></p>
+      <button class="btn-primary" id="btn-registro">Registrarme</button>
+      <p>¿Ya tienes cuenta? <span class="link-toggle" id="ir-login">Inicia sesión aquí</span></p>
+    </div>
+  </div>
+</div>
+
+  <div class="juego-header">
+    <div>
+      <h1 class="brand-title">Demon Slayer</h1>
+      <p id="bienvenida"></p>
+    </div>
+    <button class="btn-sm" id="btn-cerrar-sesion">Cerrar sesión</button>
+  </div>
+
+  <!-- Contadores -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-val" id="contador-pares">0</div>
+      <div class="stat-lbl">Pares encontrados</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val" id="contador-intentos">0</div>
+      <div class="stat-lbl">Intentos</div>
+    </div>
+  </div>
+
+
+  <button id="btn-api"> Cargar imágenes desde API Demon Slayer</button>
+
+  <div id="spinner">
+    <div class="spin">⚔️</div><br>Cargando personajes...
+  </div>
+
+
+  <div id="arena">
+    <div id="cartas-fila">
+      <div class="carta" id="carta-1">
+        <div class="carta-inner">
+          <div class="carta-atras">⚔️</div>
+          <div class="carta-frente"><img id="img-1" src="" alt="carta 1"></div>
+        </div>
+      </div>
+      <div class="carta" id="carta-2">
+        <div class="carta-inner">
+          <div class="carta-atras">⚔️</div>
+          <div class="carta-frente"><img id="img-2" src="" alt="carta 2"></div>
+        </div>
+      </div>
+    </div>
+
+    <button id="btn-par" disabled>¿Son el mismo personaje?</button>
+    <div id="feedback"></div>
+  </div>
+</div>
+</body>
+<script src="./logica.js"></script>
+</html>
