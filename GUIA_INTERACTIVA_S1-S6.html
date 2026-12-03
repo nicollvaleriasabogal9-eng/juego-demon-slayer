@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ControlLabs | Guía interactiva S1-S6</title>
+<style>
+:root{--bg:#0b1120;--panel:#121c31;--panel2:#18243d;--text:#e6edf7;--muted:#9fb0ca;--line:#26344f;--accent:#22c55e;--accent2:#38bdf8;--warn:#f59e0b;--bad:#f87171;--radius:14px;--shadow:0 18px 40px rgba(0,0,0,.35)}
+html[data-theme="light"]{--bg:#f4f7fb;--panel:#fff;--panel2:#eef4fb;--text:#132033;--muted:#5b6b82;--line:#d7e2ef;--shadow:0 18px 40px rgba(20,40,70,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent2)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:280px;flex:0 0 280px;position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px;z-index:20}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.brand-mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04110b}
+.brand strong{display:block;font-size:1.05rem}
+.brand span{display:block;color:var(--muted);font-size:.78rem}
+.progress-card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:16px}
+.progress-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.progress-top strong{color:var(--text)}
+.progress-track{height:9px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0}
+.progress-track div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.progress-card p{margin:0;font-size:.78rem;color:var(--muted)}
+.nav-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:16px 8px 8px}
+.nav-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:10px 11px;margin:4px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);text-align:left;transition:.2s}
+.nav-btn:hover{background:var(--panel2);border-color:var(--line)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(56,189,248,.12));border-color:var(--accent)}
+.nav-status{font-size:.65rem;color:var(--accent);white-space:nowrap}
+.nav-btn.done .nav-status::before{content:"✓ "}
+.nav-btn[hidden]{display:none}
+.side-actions{display:grid;gap:8px;margin-top:18px}
+.main{flex:1;min-width:0}
+.topbar{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;padding:12px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.search{flex:1;max-width:520px;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);outline:none}
+.search:focus{border-color:var(--accent2)}
+.icon-btn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 12px}
+.icon-btn:hover,.btn:hover{border-color:var(--accent2)}
+.btn{background:linear-gradient(135deg,var(--accent),#16a34a);border:0;color:#04110b;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
+.btn.small{padding:6px 10px;font-size:.82rem}
+.btn.full{width:100%}
+.btn.done{background:var(--panel2);border:1px solid var(--accent);color:var(--accent)}
+.content{max-width:1080px;margin:0 auto;padding:26px 22px 70px}
+.module{display:none;animation:fade .25s ease}
+.module.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+h1{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;margin:6px 0 8px}
+h2{font-size:1.25rem;margin:26px 0 10px}
+h3{font-size:1rem;margin:0 0 6px}
+.lead{color:var(--muted);max-width:75ch;margin:0 0 16px}
+.module-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+.tests{display:grid;gap:14px;margin:14px 0}
+.test-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px}
+.test-card h3{margin:0 0 6px;font-size:1.02rem}
+.test-card p{margin:6px 0;color:var(--muted);font-size:.88rem}
+.test-card pre{margin:8px 0 10px}
+.test-card .expect{color:var(--accent2);font-size:.82rem}
+.test-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.expo{border:1px solid var(--accent2);border-radius:12px;background:var(--panel);padding:12px;margin:14px 0}
+.expo-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.expo-head strong{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2)}
+.expo-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.expo-label{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+.expo p{margin:0;color:var(--muted);font-size:.84rem}
+.expo code{font-size:.78rem}
+.steps{margin:10px 0 16px;padding-left:22px;color:var(--muted);font-size:.88rem}
+.steps li{margin:0 0 9px;padding-left:2px}
+.steps li::marker{color:var(--accent2);font-weight:700}
+.steps strong{color:var(--text)}
+.steps code{font-size:.78rem}
+.steps .expect{display:block;color:var(--accent2);font-size:.8rem;margin-top:2px}
+.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);font-size:.72rem;color:var(--muted);margin:2px 2px 2px 0}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pipeline span{padding:7px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:.78rem}
+.pipeline span:last-child{border-color:var(--accent)}
+pre{position:relative;background:#07101f;color:#dbeafe;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font-size:.82rem;line-height:1.5}
+html[data-theme="light"] pre{background:#0f172a;color:#e2e8f0}
+pre code{font-family:Consolas,monospace}
+.copy-btn{position:absolute;top:8px;right:8px;padding:4px 8px;font-size:.68rem;border-radius:7px;border:1px solid #334155;background:#111c30;color:#cbd5e1}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--panel)}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.quiz{border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0;background:var(--panel)}
+.quiz-question{margin:0 0 10px}
+.option{display:flex;gap:8px;align-items:flex-start;padding:8px 9px;border:1px solid var(--line);border-radius:9px;margin:6px 0;background:var(--panel2);cursor:pointer;font-size:.88rem}
+.option:hover{border-color:var(--accent2)}
+.option input{margin-top:3px}
+.option.correct{border-color:var(--accent);background:rgba(34,197,94,.12)}
+.option.wrong{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.quiz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quiz-feedback{display:none;margin-top:10px;padding:9px 11px;border-radius:9px;font-size:.85rem}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:rgba(34,197,94,.14);border:1px solid var(--accent)}
+.quiz-feedback.bad{background:rgba(248,113,113,.14);border:1px solid var(--bad)}
+.quiz-feedback.warn{background:rgba(245,158,11,.14);border:1px solid var(--warn)}
+.terminal{white-space:pre-wrap}
+.terminal[data-status="200"],.terminal[data-status="201"]{border-color:var(--accent)}
+.terminal[data-status="401"],.terminal[data-status="403"]{border-color:var(--bad)}
+.sim-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.field{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.85rem}
+select{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.sim-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.flash-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.flashcard{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:13px;text-align:left;min-height:92px}
+.flashcard-a{display:none;color:var(--accent)}
+.flashcard.flipped .flashcard-q{display:none}
+.flashcard.flipped .flashcard-a{display:block}
+.final-q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--panel)}
+.final-q legend{font-weight:700;padding:0 6px}
+.final-result{display:none;margin-top:12px;padding:14px;border-radius:12px;border:1px solid var(--line)}
+.final-result.show{display:block}
+.final-result.ok{border-color:var(--accent);background:rgba(34,197,94,.12)}
+.final-result.warn{border-color:var(--warn);background:rgba(245,158,11,.12)}
+.final-result.bad{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.note{border-left:3px solid var(--accent2);padding:9px 12px;background:var(--panel2);border-radius:0 10px 10px 0;color:var(--muted);font-size:.88rem}
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:15}
+@media(max-width:900px){
+.sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}
+body.nav-open .sidebar{transform:none}
+body.nav-open .scrim{display:block}
+#menuBtn{display:inline-block}
+.content{padding:20px 15px 60px}
+.topbar{padding:10px 14px}
+}
+@media(min-width:901px){#menuBtn{display:none}}
+@media print{.sidebar,.topbar,.scrim,.copy-btn,.quiz-actions{display:none!important}.module{display:block!important}.content{max-width:none;padding:0}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">CL</div><div><strong>ControlLabs</strong><span>Guía interactiva S1–S6</span></div></div>
+  <div class="progress-card">
+    <div class="progress-top"><span>Progreso</span><strong id="progressLabel">0%</strong></div>
+    <div class="progress-track"><div id="progressBar"></div></div>
+    <p id="progressText">0 de 7 módulos</p>
+  </div>
+  <nav id="nav">
+    <button class="nav-btn active" data-target="inicio">Inicio<span class="nav-status"></span></button>
+    <div class="nav-label">Sesiones</div>
+    <button class="nav-btn" data-target="s1">S1 · Express y .env<span class="nav-status"></span></button>
+    <button class="nav-btn" data-target="s2">S2 · TypeScript<span class="nav-status"></span></button>
+    <button class="nav-btn" data-target="s3">S3 · Middlewares<span class="nav-status"></span></button>
+    <button class="nav-btn" data-target="s4">S4 · Servicios y SQL<span class="nav-status"></span></button>
+    <button class="nav-btn" data-target="s5">S5 · Prisma<span class="nav-status"></span></button>
+    <button class="nav-btn" data-target="s6">S6 · JWT y RBAC<span class="nav-status"></span></button>
+    <div class="nav-label">Pruebas</div>
+    <button class="nav-btn" data-target="pruebas">PRUEBAS · Sesión 1 a 6<span class="nav-status"></span></button>
+    <div class="nav-label">Verificación</div>
+    <button class="nav-btn" data-target="verificar">Verificar todo<span class="nav-status"></span></button>
+    <button class="nav-btn" data-target="basedatos">Base de datos · PostgreSQL<span class="nav-status"></span></button>
+    <div class="nav-label">Cierre</div>
+    <button class="nav-btn" data-target="reto">Reto final<span class="nav-status"></span></button>
+  </nav>
+  <div class="side-actions">
+    <button class="btn ghost full" id="printBtn" type="button">Imprimir / PDF</button>
+    <button class="btn ghost full" id="resetBtn" type="button">Reiniciar progreso</button>
+  </div>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Abrir menú">Menú</button>
+    <input class="search" id="searchInput" type="search" placeholder="Buscar en la guía..." aria-label="Buscar en la guía">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema">Modo claro</button>
+  </div>
+  <div class="content" id="content">
+
+  <section class="module active" id="inicio">
+    <span class="eyebrow">ControlLabs API</span>
+    <h1>ControlLabs: qué es, para qué sirve y cómo funciona</h1>
+    <p class="lead">Una guía interactiva para entender y sustentar las seis sesiones del proyecto. Navega por los módulos, resuelve los quizzes, guarda tu progreso y practica la matriz de permisos con el simulador RBAC.</p>
+    <h2>¿De qué se trata?</h2>
+    <div class="grid">
+      <article class="card"><h3>Qué es</h3><p>ControlLabs es una API REST académica para gestionar los ambientes, el inventario, los préstamos y las novedades de los laboratorios del SENA. Está construida con Node.js, Express, TypeScript, PostgreSQL y Prisma, y protege las operaciones con JWT y roles ADMIN, GUARDA e INSTRUCTOR.</p></article>
+      <article class="card"><h3>Para qué sirve</h3><p>Sirve para saber qué equipos existen, en qué sala están, quién solicita un préstamo, qué guarda lo registra y qué instructor lo acepta. Reemplaza el control manual en hojas de cálculo por reglas claras: solo GUARDA crea préstamos, solo el INSTRUCTOR asignado los acepta y cada rol ve únicamente lo que le corresponde.</p></article>
+      <article class="card"><h3>Cómo funciona</h3><p>El cliente hace una petición HTTP. Express aplica CORS, auditoría y parser JSON; el router elige la ruta; el controlador traduce HTTP; el servicio aplica las reglas; el repositorio habla con Prisma y Prisma consulta PostgreSQL. En las rutas protegidas, antes del controlador, <code>authenticate</code> valida el token y <code>authorize</code> comprueba el rol.</p></article>
+      <article class="card"><h3>Por qué funciona</h3><p>Porque separa responsabilidades: validación en el borde, reglas en el servicio, persistencia en el repositorio, integridad en PostgreSQL y seguridad en middlewares. Además, el token identifica al usuario, el <code>guardaId</code> no se acepta del body, la aceptación es una transición atómica y los errores se traducen a respuestas HTTP consistentes.</p></article>
+    </div>
+    <h2>El recorrido de una petición</h2>
+    <div class="pipeline"><span>Cliente HTTP</span><span>cors + logger + JSON</span><span>Router</span><span>Controller</span><span>Service</span><span>Repository</span><span>Prisma</span><span>PostgreSQL</span></div>
+    <p class="note"><strong>Alcance real:</strong> el flujo de préstamos está completo; usuarios, ambientes y equipos conservan controladores 501; no hay tests automatizados ni devolución individual de equipos. S2 y S3 fueron corregidos y publicados.</p>
+    <h2>Cómo usar esta guía</h2>
+    <div class="grid">
+      <article class="card"><h3>1. Recorre</h3><p>Usa el menú lateral para ir de S1 a S6. El buscador filtra los módulos por tema.</p></article>
+      <article class="card"><h3>2. Responde</h3><p>Cada sesión tiene preguntas con retroalimentación inmediata y explicación.</p></article>
+      <article class="card"><h3>3. Marca avance</h3><p>Al terminar un módulo, marca “completado”. El progreso queda guardado en tu navegador.</p></article>
+      <article class="card"><h3>4. Expone</h3><p>Cada sesión incluye una ficha con rama, commit, carpetas, archivos clave, qué mostrar y qué decir.</p></article>
+      <article class="card"><h3>5. Prueba</h3><p>La sección <strong>PRUEBAS</strong> trae el orden exacto por sesión: rama, comandos de terminal, qué hace la prueba y resultado esperado. Si vas a probar S5 o S6, primero crea y carga PostgreSQL en <strong>BASE DE DATOS</strong>.</p></article>
+    </div>
+    <h2>Ruta de estudio</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Sesión</th><th>Tema</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Express, .env y arquitectura</td><td>API base con health check</td></tr>
+        <tr><td>2</td><td>TypeScript y rutas</td><td>Build, scripts y controladores</td></tr>
+        <tr><td>3</td><td>Middlewares y errores</td><td>Logger, DTO, 404 y error handler</td></tr>
+        <tr><td>4</td><td>Servicios y modelo relacional</td><td>Controller → Service → Repository + bd.sql</td></tr>
+        <tr><td>5</td><td>PostgreSQL y Prisma</td><td>Persistencia real y errores traducidos</td></tr>
+        <tr><td>6</td><td>JWT y RBAC</td><td>Login, token y permisos por rol</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Para la demo final usa la rama <strong>feat/autenticacion_roles_rbac</strong> (commit <strong>264bb44</strong>). Las ramas no son completamente acumulativas: S3 usa <code>server.ts</code> en la raíz; S2, S4, S5 y S6 usan <code>src/server.ts</code>.</p>
+  </section>
+
+  <section class="module" id="s1">
+    <div class="module-head"><div><span class="eyebrow">Sesión 1</span><h1>Express, arquitectura limpia y .env</h1><p class="lead">Separa el arranque del servidor de la configuración de la app y lee el puerto desde el entorno.</p></div><button class="btn small" data-complete="s1" type="button">Marcar como completado</button></div>
+    <div class="expo">
+      <div class="expo-head"><strong>Ficha de exposición</strong><span class="pill">Rama: main</span><span class="pill">Commit: 4546501</span><span class="pill">Estructura: JavaScript</span></div>
+      <div class="expo-grid">
+        <div><span class="expo-label">Carpetas</span><p>Raíz del proyecto y <code>src/</code>.</p></div>
+        <div><span class="expo-label">Archivos clave</span><p><code>server.js</code>, <code>src/app.js</code>, <code>package.json</code>, <code>.gitignore</code>.</p></div>
+        <div><span class="expo-label">Qué mostrar</span><p>Abre <code>server.js</code> y <code>src/app.js</code>; ejecuta el health check y muestra que <code>.env</code> no está en Git.</p></div>
+        <div><span class="expo-label">Qué decir</span><p>“En S1 separo arranque y configuración, leo el puerto desde <code>.env</code> y expongo un health check. No versiono secretos ni <code>node_modules</code>.”</p></div>
+      </div>
+    </div>
+    <h2>Cómo funciona y cómo lo reproduces</h2>
+    <ol class="steps">
+      <li><strong>Entra a la rama:</strong> ejecuta <code>git switch main</code> y <code>npm install</code>. <span class="expect">Esperado: rama main activa y dependencias instaladas.</span></li>
+      <li><strong>Configura el puerto:</strong> crea <code>.env</code> con <code>PORT=5000</code>. Si no lo creas, S1 usa <code>3000</code> por defecto. El <code>.env</code> real no se sube; solo <code>.env.example</code>.</li>
+      <li><strong>Arranca:</strong> revisa <code>server.js</code> y ejecuta <code>npm run dev</code>. Ese archivo carga <code>dotenv</code>, importa <code>src/app.js</code> y llama a <code>app.listen</code>.</li>
+      <li><strong>Prueba:</strong> abre <code>http://localhost:5000/api/v1/health</code> o ejecuta <code>Invoke-RestMethod http://localhost:5000/api/v1/health</code>. <span class="expect">Esperado: 200 con status, message y timestamp.</span></li>
+      <li><strong>Explica:</strong> <code>src/app.js</code> configura cors, JSON y la ruta; <code>server.js</code> solo arranca. <code>.gitignore</code> excluye <code>.env</code>, <code>node_modules</code> y logs.</li>
+    </ol>
+    <div class="grid">
+      <article class="card"><h3>Express</h3><p>Framework HTTP sobre Node. Rutas, middlewares y respuestas JSON.</p></article>
+      <article class="card"><h3>server.js</h3><p>Abre el puerto y arranca el proceso. No define rutas.</p></article>
+      <article class="card"><h3>app.js</h3><p>Configura middlewares, health check y rutas. Se puede probar sin abrir puerto.</p></article>
+    </div>
+    <h2>Código clave</h2>
+<pre><code>// server.js
+require('dotenv').config();
+const app = require('./src/app');
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () =&gt; {
+  console.log(`Servidor en http://localhost:${PORT}`);
+});</code></pre>
+<pre><code>// src/app.js
+const express = require('express');
+const cors = require('cors');
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/api/v1/health', (_req, res) =&gt; {
+  res.status(200).json({ status: 'success' });
+});
+
+module.exports = app;</code></pre>
+    <div class="quiz" data-explanation="server.js es el punto de entrada que abre el puerto; app.js configura Express.">
+      <p class="quiz-question"><strong>1.</strong> ¿Qué archivo abre el puerto HTTP?</p>
+      <label class="option"><input type="radio" name="s1q1" data-correct="true"> server.js</label>
+      <label class="option"><input type="radio" name="s1q1"> src/app.js</label>
+      <label class="option"><input type="radio" name="s1q1"> bd.sql</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="dotenv/config carga el archivo .env en process.env antes de usar la configuración.">
+      <p class="quiz-question"><strong>2.</strong> ¿Para qué sirve <code>dotenv/config</code>?</p>
+      <label class="option"><input type="radio" name="s1q2" data-correct="true"> Cargar variables de .env en process.env</label>
+      <label class="option"><input type="radio" name="s1q2"> Crear tablas en PostgreSQL</label>
+      <label class="option"><input type="radio" name="s1q2"> Firmar tokens JWT</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="El .env contiene secretos y credenciales; solo debe versionarse .env.example.">
+      <p class="quiz-question"><strong>3.</strong> ¿Qué archivo sí se sube a Git?</p>
+      <label class="option"><input type="radio" name="s1q3"> .env</label>
+      <label class="option"><input type="radio" name="s1q3" data-correct="true"> .env.example</label>
+      <label class="option"><input type="radio" name="s1q3"> node_modules</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+  </section>
+
+  <section class="module" id="s2">
+    <div class="module-head"><div><span class="eyebrow">Sesión 2</span><h1>TypeScript, rutas y controladores</h1><p class="lead">Migra el proyecto a TypeScript sin romper el arranque ni el build.</p></div><button class="btn small" data-complete="s2" type="button">Marcar como completado</button></div>
+    <div class="expo">
+      <div class="expo-head"><strong>Ficha de exposición</strong><span class="pill">Rama: feat/migracion-typescript</span><span class="pill">Commit: c45be90</span><span class="pill">Estructura: TypeScript</span></div>
+      <div class="expo-grid">
+        <div><span class="expo-label">Carpetas</span><p><code>src/</code>, <code>src/routes/</code> y <code>src/controllers/</code>.</p></div>
+        <div><span class="expo-label">Archivos clave</span><p><code>src/server.ts</code>, <code>src/app.ts</code>, <code>tsconfig.json</code>, <code>package.json</code>, <code>.env.example</code>.</p></div>
+        <div><span class="expo-label">Qué mostrar</span><p>Abre <code>tsconfig.json</code> y los scripts; ejecuta <code>npm run build</code> y muestra que ya no se rastrean <code>node_modules</code>, <code>dist</code> ni <code>.env</code>.</p></div>
+        <div><span class="expo-label">Qué decir</span><p>“Migré a TypeScript. Con <code>rootDir: ./src</code> el build genera <code>dist/server.js</code>; corregí el script de arranque y saqué del índice los archivos que no deben versionarse.”</p></div>
+      </div>
+    </div>
+    <h2>Cómo funciona y cómo lo reproduces</h2>
+    <ol class="steps">
+      <li><strong>Entra a la rama:</strong> ejecuta <code>git switch feat/migracion-typescript</code> y <code>npm install</code>. <span class="expect">Esperado: rama de TypeScript activa.</span></li>
+      <li><strong>Revisa la configuración:</strong> en <code>tsconfig.json</code> verifica <code>rootDir: "./src"</code>, <code>outDir: "./dist"</code> e <code>include: ["src/**/*"]</code>.</li>
+      <li><strong>Revisa los scripts:</strong> <code>dev</code> ejecuta <code>tsx watch src/server.ts</code>, <code>build</code> ejecuta <code>tsc</code> y <code>start</code> ejecuta <code>node dist/server.js</code>.</li>
+      <li><strong>Compila:</strong> ejecuta <code>npm run build</code>. <span class="expect">Esperado: aparece <code>dist/server.js</code> y no <code>dist/src/server.js</code>.</span></li>
+      <li><strong>Arranca y prueba:</strong> ejecuta <code>npm start</code> y consulta <code>http://localhost:5000/api/v1/health</code>. <span class="expect">Esperado: 200 con el JSON de salud.</span></li>
+      <li><strong>Demuestra la limpieza:</strong> ejecuta <code>git ls-files</code> y comprueba que no aparecen <code>node_modules</code>, <code>dist</code> ni <code>.env</code>; muestra el commit <code>c45be90</code> con <code>git show --stat</code>.</li>
+    </ol>
+    <div class="grid">
+      <article class="card"><h3>tsconfig</h3><p><code>rootDir: "./src"</code> y <code>include: ["src/**/*"]</code> producen <code>dist/server.js</code>.</p></article>
+      <article class="card"><h3>Scripts</h3><p><code>dev</code> usa tsx watch; <code>build</code> usa tsc; <code>start</code> ejecuta el JS compilado.</p></article>
+      <article class="card"><h3>Router</h3><p>Cada módulo tiene su archivo de rutas y su controlador.</p></article>
+    </div>
+    <h2>Configuración clave</h2>
+<pre><code>{
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "strict": true
+  },
+  "include": ["src/**/*"]
+}</code></pre>
+    <div class="quiz" data-explanation="Con rootDir ./src la salida queda plana: dist/server.js y dist/app.js.">
+      <p class="quiz-question"><strong>1.</strong> ¿Qué logra <code>rootDir: "./src"</code>?</p>
+      <label class="option"><input type="radio" name="s2q1" data-correct="true"> Que el build genere dist/server.js sin dist/src</label>
+      <label class="option"><input type="radio" name="s2q1"> Que se cargue el .env</label>
+      <label class="option"><input type="radio" name="s2q1"> Que PostgreSQL cree UUIDs</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="tsx watch ejecuta TypeScript directamente y reinicia al cambiar archivos.">
+      <p class="quiz-question"><strong>2.</strong> ¿Qué hace <code>tsx watch src/server.ts</code>?</p>
+      <label class="option"><input type="radio" name="s2q2"> Compila a dist y ejecuta node</label>
+      <label class="option"><input type="radio" name="s2q2" data-correct="true"> Ejecuta TypeScript y reinicia al cambiar</label>
+      <label class="option"><input type="radio" name="s2q2"> Crea la base de datos</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="node_modules y dist son artefactos locales; no deben versionarse.">
+      <p class="quiz-question"><strong>3.</strong> ¿Qué debe estar en .gitignore?</p>
+      <label class="option"><input type="radio" name="s2q3"> src y routes</label>
+      <label class="option"><input type="radio" name="s2q3" data-correct="true"> node_modules, dist y .env</label>
+      <label class="option"><input type="radio" name="s2q3"> package.json</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+  </section>
+
+  <section class="module" id="s3">
+    <div class="module-head"><div><span class="eyebrow">Sesión 3</span><h1>Middlewares, DTO y errores</h1><p class="lead">El orden importa: audita, parsea, enruta, responde 404 y captura errores al final.</p></div><button class="btn small" data-complete="s3" type="button">Marcar como completado</button></div>
+    <div class="expo">
+      <div class="expo-head"><strong>Ficha de exposición</strong><span class="pill">Rama: configuracion-middlewares</span><span class="pill">Commit: b25b652</span><span class="pill">Ojo: server.ts en raíz</span></div>
+      <div class="expo-grid">
+        <div><span class="expo-label">Carpetas</span><p><code>src/middlewares/</code>, <code>src/errors/</code>, <code>src/routes/</code> y <code>src/dtos/</code>.</p></div>
+        <div><span class="expo-label">Archivos clave</span><p><code>server.ts</code>, <code>src/app.ts</code>, <code>logger.middleware.ts</code>, <code>errorHandler.middleware.ts</code>, <code>validateLoan.middleware.ts</code>.</p></div>
+        <div><span class="expo-label">Qué mostrar</span><p>Abre <code>src/app.ts</code> y señala el orden; muestra el logger, el 404 y el error handler; prueba 400 y 404.</p></div>
+        <div><span class="expo-label">Qué decir</span><p>“El orden es cors, logger, JSON, rutas, 404 y error handler. Corregí el import de ambientes y el cableado. En esta rama el servidor está en la raíz, por eso el build genera <code>dist/src/app.js</code>.”</p></div>
+      </div>
+    </div>
+    <h2>Cómo funciona y cómo lo reproduces</h2>
+    <ol class="steps">
+      <li><strong>Entra a la rama:</strong> ejecuta <code>git switch configuracion-middlewares</code> y <code>npm install</code>. <span class="expect">Ojo: en esta rama el servidor es <code>server.ts</code>, no <code>src/server.ts</code>.</span></li>
+      <li><strong>Revisa el orden:</strong> en <code>src/app.ts</code> verifica <code>cors()</code> → <code>requestLogger</code> → <code>express.json()</code> → health → rutas → 404 → <code>globalErrorHandler</code>.</li>
+      <li><strong>Revisa el logger:</strong> <code>logger.middleware.ts</code> registra método, URL, estado y duración; va antes del parser para auditar incluso un JSON inválido.</li>
+      <li><strong>Revisa la validación:</strong> <code>validateLoan.middleware.ts</code> rechaza un body inválido con 400 antes de llegar al controlador.</li>
+      <li><strong>Prueba:</strong> ejecuta <code>npm run dev</code>; envía un body vacío a <code>/api/v1/loans</code> y consulta una ruta inexistente. <span class="expect">Esperado: 400 con VALIDATION_ERROR y 404 con “Ruta no encontrada”.</span></li>
+      <li><strong>Compila:</strong> ejecuta <code>npm run build</code> y luego <code>npm start</code>. <span class="expect">Esperado: <code>dist/server.js</code> y <code>dist/src/app.js</code>; el arranque funciona.</span></li>
+    </ol>
+    <h2>Pipeline correcto</h2>
+    <div class="pipeline"><span>cors()</span><span>requestLogger</span><span>express.json()</span><span>health</span><span>rutas</span><span>404</span><span>globalErrorHandler</span></div>
+<pre><code>app.use(cors());
+app.use(requestLogger);
+app.use(express.json());
+
+app.get('/api/v1/health', ...);
+app.use('/api/v1', apiRoutes);
+
+app.use((_req, res) =&gt; {
+  res.status(404).json({ success: false, error: 'Ruta no encontrada.' });
+});
+
+app.use(globalErrorHandler);</code></pre>
+    <h2>Errores de dominio</h2>
+    <div class="table-wrap"><table><thead><tr><th>Código</th><th>HTTP</th></tr></thead><tbody>
+      <tr><td>VALIDATION_ERROR</td><td>400</td></tr>
+      <tr><td>UNAUTHORIZED</td><td>401</td></tr>
+      <tr><td>FORBIDDEN</td><td>403</td></tr>
+      <tr><td>NOT_FOUND</td><td>404</td></tr>
+      <tr><td>CONFLICT</td><td>409</td></tr>
+    </tbody></table></div>
+    <div class="quiz" data-explanation="El logger va antes del parser para auditar incluso un JSON malformado.">
+      <p class="quiz-question"><strong>1.</strong> ¿Por qué el logger va antes de <code>express.json()</code>?</p>
+      <label class="option"><input type="radio" name="s3q1" data-correct="true"> Para auditar aunque el JSON sea inválido</label>
+      <label class="option"><input type="radio" name="s3q1"> Para crear la base de datos</label>
+      <label class="option"><input type="radio" name="s3q1"> Para firmar el token</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="El 404 debe ir después de todas las rutas; si va antes, captura todo.">
+      <p class="quiz-question"><strong>2.</strong> ¿Dónde va el 404?</p>
+      <label class="option"><input type="radio" name="s3q2"> Antes de las rutas</label>
+      <label class="option"><input type="radio" name="s3q2" data-correct="true"> Después de las rutas y antes del error handler</label>
+      <label class="option"><input type="radio" name="s3q2"> Dentro del controlador</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="El manejador global recibe cuatro parámetros y va al final del pipeline.">
+      <p class="quiz-question"><strong>3.</strong> ¿Cómo reconoce Express al error handler?</p>
+      <label class="option"><input type="radio" name="s3q3" data-correct="true"> Porque tiene cuatro parámetros (err, req, res, next)</label>
+      <label class="option"><input type="radio" name="s3q3"> Porque se llama globalErrorHandler</label>
+      <label class="option"><input type="radio" name="s3q3"> Porque está en src/errors</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+  </section>
+
+  <section class="module" id="s4">
+    <div class="module-head"><div><span class="eyebrow">Sesión 4</span><h1>Servicios y modelo relacional</h1><p class="lead">El controlador traduce HTTP; el servicio aplica reglas; el repositorio accede a datos.</p></div><button class="btn small" data-complete="s4" type="button">Marcar como completado</button></div>
+    <div class="expo">
+      <div class="expo-head"><strong>Ficha de exposición</strong><span class="pill">Rama: feat/capa-servicios</span><span class="pill">Commit: 760eb3a</span><span class="pill">Persistencia: memoria</span></div>
+      <div class="expo-grid">
+        <div><span class="expo-label">Carpetas</span><p><code>src/services/</code>, <code>src/repositories/</code> y el archivo raíz <code>bd.sql</code>.</p></div>
+        <div><span class="expo-label">Archivos clave</span><p><code>loan.service.ts</code>, <code>loan.repository.ts</code>, <code>in-memory-loan.repository.ts</code>, <code>loan.controller.ts</code>, <code>bd.sql</code>.</p></div>
+        <div><span class="expo-label">Qué mostrar</span><p>Explica Controller → Service → Repository; muestra las reglas 400/404/403/409 y las 5 tablas de <code>bd.sql</code>.</p></div>
+        <div><span class="expo-label">Qué decir</span><p>“Separé las reglas del HTTP. El servicio aplica validaciones, el repositorio en memoria implementa el contrato y <code>bd.sql</code> define el modelo relacional. El flujo de préstamos ya está completo.”</p></div>
+      </div>
+    </div>
+    <h2>Cómo funciona y cómo lo reproduces</h2>
+    <ol class="steps">
+      <li><strong>Entra a la rama:</strong> ejecuta <code>git switch feat/capa-servicios</code> y <code>npm install</code>. <span class="expect">Esperado: rama de servicios activa.</span></li>
+      <li><strong>Entiende el modelo:</strong> abre <code>bd.sql</code> y ubica las tablas users, rooms, equipment, loans e incidents con sus FK, CHECK e índices.</li>
+      <li><strong>Sigue una petición:</strong> <code>loan.routes.ts</code> → <code>LoanController</code> → <code>LoanService</code> → <code>LoanRepository</code> (en memoria).</li>
+      <li><strong>Señala las reglas:</strong> el servicio valida <code>numeroPc</code> entero positivo, UUID de filtros, existencia del préstamo, instructor activo y conflicto de estado.</li>
+      <li><strong>Prueba el flujo:</strong> ejecuta <code>npm run dev</code> y usa Postman o curl con los UUID del seed de <code>bd.sql</code>. <span class="expect">Esperado: 201 al crear, 400 inválido, 404 inexistente, 409 duplicado.</span></li>
+      <li><strong>Explica el alcance:</strong> el préstamo guarda <code>numeroPc</code>, no equipos individuales ni devoluciones; usuarios, ambientes y equipos siguen en 501.</li>
+    </ol>
+    <div class="pipeline"><span>Controller</span><span>Service</span><span>Repository</span><span>Base de datos</span></div>
+    <div class="grid">
+      <article class="card"><h3>users</h3><p>Identidad, rol, estado y hash de contraseña.</p></article>
+      <article class="card"><h3>rooms</h3><p>Ambientes, bloque, capacidad y estado.</p></article>
+      <article class="card"><h3>equipment</h3><p>Activos individuales con placa y código único.</p></article>
+      <article class="card"><h3>loans</h3><p>Sala, instructor, guarda, número de PCs y estado.</p></article>
+      <article class="card"><h3>incidents</h3><p>Novedades ligadas a equipos y usuarios.</p></article>
+    </div>
+    <h2>Contrato del repositorio</h2>
+<pre><code>export interface LoanRepository {
+  create(input: ICreateLoanDTO): Promise&lt;Loan&gt;;
+  isActiveInstructor(id: string): Promise&lt;boolean&gt;;
+  findAll(filters?: LoanFilters): Promise&lt;Loan[]&gt;;
+  findById(id: string): Promise&lt;Loan | null&gt;;
+  updateStatus(id: string, expectedStatus: LoanStatus, status: LoanStatus): Promise&lt;Loan | null&gt;;
+}</code></pre>
+    <div class="quiz" data-explanation="Las reglas de negocio viven en el servicio, no en el controlador.">
+      <p class="quiz-question"><strong>1.</strong> ¿Dónde se valida que el instructor esté activo?</p>
+      <label class="option"><input type="radio" name="s4q1"> En el controlador</label>
+      <label class="option"><input type="radio" name="s4q1" data-correct="true"> En el servicio</label>
+      <label class="option"><input type="radio" name="s4q1"> En el archivo .env</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="El repositorio oculta la persistencia y permite cambiar memoria por Prisma sin reescribir el servicio.">
+      <p class="quiz-question"><strong>2.</strong> ¿Para qué sirve el contrato del repositorio?</p>
+      <label class="option"><input type="radio" name="s4q2" data-correct="true"> Para desacoplar el servicio de la persistencia</label>
+      <label class="option"><input type="radio" name="s4q2"> Para definir las rutas HTTP</label>
+      <label class="option"><input type="radio" name="s4q2"> Para firmar JWT</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="El préstamo guarda una cantidad (numeroPc), no activos individuales; no existe relación Loan-Equipment.">
+      <p class="quiz-question"><strong>3.</strong> ¿Qué limitación tiene el modelo de préstamos?</p>
+      <label class="option"><input type="radio" name="s4q3"> No tiene sala</label>
+      <label class="option"><input type="radio" name="s4q3" data-correct="true"> No asocia equipos individuales ni devoluciones</label>
+      <label class="option"><input type="radio" name="s4q3"> No tiene instructor</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+  </section>
+
+  <section class="module" id="s5">
+    <div class="module-head"><div><span class="eyebrow">Sesión 5</span><h1>PostgreSQL y Prisma</h1><p class="lead">Persistencia real, consultas tipadas y traducción de errores de base de datos.</p></div><button class="btn small" data-complete="s5" type="button">Marcar como completado</button></div>
+    <div class="expo">
+      <div class="expo-head"><strong>Ficha de exposición</strong><span class="pill">Rama: feat/persistencia-prisma</span><span class="pill">Commit: 1bc9d84</span><span class="pill">Persistencia: PostgreSQL</span></div>
+      <div class="expo-grid">
+        <div><span class="expo-label">Carpetas</span><p><code>prisma/</code>, <code>src/db/</code> y <code>src/repositories/</code>.</p></div>
+        <div><span class="expo-label">Archivos clave</span><p><code>schema.prisma</code>, <code>prisma.config.ts</code>, <code>database-url.ts</code>, <code>prisma.ts</code>, <code>prisma-loan.repository.ts</code>.</p></div>
+        <div><span class="expo-label">Qué mostrar</span><p>Muestra el modelo Prisma, la URL construida desde <code>PG*</code>, el repositorio y <code>updateMany</code>; enseña la traducción de P2003 y CHECK.</p></div>
+        <div><span class="expo-label">Qué decir</span><p>“Cambié el repositorio en memoria por Prisma. La URL se arma desde <code>PGHOST</code>, etc.; <code>@map</code> mapea columnas; la aceptación es atómica; los errores de FK y CHECK se traducen a 400.”</p></div>
+      </div>
+    </div>
+    <h2>Cómo funciona y cómo lo reproduces</h2>
+    <ol class="steps">
+      <li><strong>Entra a la rama:</strong> ejecuta <code>git switch feat/persistencia-prisma</code> y <code>npm install</code>. <span class="expect">Esperado: rama de Prisma activa.</span></li>
+      <li><strong>Prepara PostgreSQL:</strong> inicia el servicio, crea la base <code>controllabs</code> y carga <code>bd.sql</code> con <code>psql -U postgres -d controllabs -f bd.sql</code>. Verifica <code>PG*</code> en <code>.env</code>.</li>
+      <li><strong>Genera el cliente:</strong> ejecuta <code>npm run db:generate</code> y luego <code>npm run build</code>. <span class="expect">Esperado: Prisma Client generado y build sin errores.</span></li>
+      <li><strong>Arranca:</strong> ejecuta <code>npm run dev</code> y prueba crear, buscar y aceptar un préstamo. <span class="expect">Esperado: 201, 200 y 200; un UUID inexistente produce 400.</span></li>
+      <li><strong>Muestra la URL:</strong> abre <code>src/db/database-url.ts</code>; la URL se construye desde <code>PGHOST</code>, <code>PGPORT</code>, <code>PGDATABASE</code>, <code>PGUSER</code>, <code>PGPASSWORD</code> y <code>PGSCHEMA</code>.</li>
+      <li><strong>Explica la aceptación:</strong> <code>updateMany</code> condiciona el cambio a <code>PENDIENTE_APROBACION</code>; si <code>count === 0</code>, el préstamo ya cambió. Los errores P2003/P2004/23514 se traducen a 400; P3005 se resuelve con el parche SQL.</li>
+    </ol>
+    <div class="grid">
+      <article class="card"><h3>@map</h3><p>Mapea una propiedad camelCase a una columna snake_case.</p></article>
+      <article class="card"><h3>@@map</h3><p>Mapea el modelo completo al nombre de la tabla.</p></article>
+      <article class="card"><h3>updateMany</h3><p>Permite una transición condicional y atómica.</p></article>
+    </div>
+    <h2>Aceptación atómica</h2>
+<pre><code>const result = await prisma.loan.updateMany({
+  where: { id: BigInt(id), estado: 'PENDIENTE_APROBACION' },
+  data: { estado: 'APROBADO_Y_FIRMADO', acceptedAt: new Date() }
+});
+
+if (result.count === 0) {
+  return null;
+}</code></pre>
+    <div class="table-wrap"><table><thead><tr><th>Error</th><th>Significado</th><th>Respuesta</th></tr></thead><tbody>
+      <tr><td>P2003</td><td>FK inexistente</td><td>400</td></tr>
+      <tr><td>P2004</td><td>Restricción de base</td><td>400</td></tr>
+      <tr><td>23514</td><td>CHECK violado</td><td>400</td></tr>
+      <tr><td>P3005</td><td>Base sin baseline de migraciones</td><td>Usar parche SQL</td></tr>
+    </tbody></table></div>
+    <div class="quiz" data-explanation="P2003 indica una clave foránea inexistente y se traduce a 400.">
+      <p class="quiz-question"><strong>1.</strong> ¿Qué significa <code>P2003</code>?</p>
+      <label class="option"><input type="radio" name="s5q1" data-correct="true"> Una FK apunta a un registro inexistente</label>
+      <label class="option"><input type="radio" name="s5q1"> El token expiró</label>
+      <label class="option"><input type="radio" name="s5q1"> El puerto está ocupado</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="updateMany con expectedStatus evita aceptar dos veces el mismo préstamo.">
+      <p class="quiz-question"><strong>2.</strong> ¿Por qué se usa <code>updateMany</code> para aceptar?</p>
+      <label class="option"><input type="radio" name="s5q2"> Porque borra la tabla</label>
+      <label class="option"><input type="radio" name="s5q2" data-correct="true"> Porque condiciona la transición al estado actual</label>
+      <label class="option"><input type="radio" name="s5q2"> Porque crea el token</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="La base nació de bd.sql y no tiene baseline; Prisma devuelve P3005 y se usa un parche idempotente.">
+      <p class="quiz-question"><strong>3.</strong> ¿Qué hacer ante <code>P3005</code>?</p>
+      <label class="option"><input type="radio" name="s5q3"> Borrar la base</label>
+      <label class="option"><input type="radio" name="s5q3" data-correct="true"> Usar el parche SQL idempotente</label>
+      <label class="option"><input type="radio" name="s5q3"> Cambiar el JWT_SECRET</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+  </section>
+
+  <section class="module" id="s6">
+    <div class="module-head"><div><span class="eyebrow">Sesión 6</span><h1>JWT y RBAC</h1><p class="lead">Autenticación responde “quién eres”; autorización responde “qué puedes hacer”.</p></div><button class="btn small" data-complete="s6" type="button">Marcar como completado</button></div>
+    <div class="expo">
+      <div class="expo-head"><strong>Ficha de exposición</strong><span class="pill">Rama: feat/autenticacion_roles_rbac</span><span class="pill">Commit: 264bb44</span><span class="pill">Seguridad: JWT + RBAC</span></div>
+      <div class="expo-grid">
+        <div><span class="expo-label">Carpetas</span><p><code>src/auth/</code>, <code>src/middlewares/</code>, <code>src/services/</code>, <code>src/repositories/</code> y <code>prisma/patches/</code>.</p></div>
+        <div><span class="expo-label">Archivos clave</span><p><code>roles.ts</code>, <code>jwt.ts</code>, <code>auth.service.ts</code>, <code>auth.middleware.ts</code>, <code>auth.routes.ts</code>, <code>loan.routes.ts</code>, <code>loan.controller.ts</code>.</p></div>
+        <div><span class="expo-label">Qué mostrar</span><p>Haz login, muestra el token y <code>/auth/me</code>; enseña <code>authenticate</code>, <code>authorize</code>, la matriz RBAC y el simulador; prueba 401/403 y aceptación.</p></div>
+        <div><span class="expo-label">Qué decir</span><p>“JWT HS256 de 15 minutos. <code>authenticate</code> valida el token y <code>authorize</code> el rol. El <code>guardaId</code> sale de <code>req.user.id</code>, no del body. La aceptación es atómica y solo el instructor asignado puede hacerla.”</p></div>
+      </div>
+    </div>
+    <h2>Cómo funciona y cómo lo reproduces</h2>
+    <ol class="steps">
+      <li><strong>Entra a la rama:</strong> ejecuta <code>git switch feat/autenticacion_roles_rbac</code> y <code>npm install</code>. <span class="expect">Esperado: rama final de seguridad activa.</span></li>
+      <li><strong>Prepara la base:</strong> aplica <code>prisma/patches/add_user_password_hash.sql</code> y asegura que los usuarios demo tengan <code>password_hash</code> con bcrypt. Define un <code>JWT_SECRET</code> de al menos 32 bytes.</li>
+      <li><strong>Haz login:</strong> ejecuta <code>npm run dev</code> y envía <code>POST /api/v1/auth/login</code> con <code>guarda.seguridad@sena.edu.co</code> / <code>Control1234</code>. <span class="expect">Esperado: dentro de data, accessToken, expiresIn 900 y user.</span></li>
+      <li><strong>Usa el token:</strong> envía <code>GET /api/v1/auth/me</code> con <code>Authorization: Bearer &lt;token&gt;</code>. <span class="expect">Esperado: 200 con id, email y rol; sin token, 401.</span></li>
+      <li><strong>Prueba permisos:</strong> crea un préstamo con GUARDA y acéptalo con el INSTRUCTOR asignado. <span class="expect">Esperado: 201 y 200; rol equivocado, 403; segundo accept, 409.</span></li>
+      <li><strong>Explica el código:</strong> <code>auth.routes.ts</code> expone login y me; <code>auth.middleware.ts</code> valida Bearer y rol; <code>jwt.ts</code> firma HS256; <code>loan.controller.ts</code> toma <code>guardaId</code> de <code>req.user.id</code>; el servicio aplica scoping y ownership.</li>
+    </ol>
+    <h2>Flujo</h2>
+    <div class="pipeline"><span>Login</span><span>bcrypt.compare</span><span>JWT HS256</span><span>Bearer token</span><span>authenticate</span><span>authorize</span><span>Controlador</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Acción</th><th>INSTRUCTOR</th><th>GUARDA</th><th>ADMIN</th></tr></thead><tbody>
+      <tr><td>Crear préstamo</td><td>No</td><td>Sí, ligado a su identidad</td><td>No</td></tr>
+      <tr><td>Buscar / ver</td><td>Solo asignados</td><td>Solo generados</td><td>Todos</td></tr>
+      <tr><td>Aceptar</td><td>Solo asignados</td><td>No</td><td>No</td></tr>
+    </tbody></table></div>
+    <h2>Rutas protegidas</h2>
+<pre><code>router.use(authenticate);
+router.post('/', authorize('GUARDA'), validateLoanPayload, LoanController.createLoan);
+router.get('/search', authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'), validateLoanSearchQuery, LoanController.getLoansByFilter);
+router.get('/:id', authorize('ADMIN', 'GUARDA', 'INSTRUCTOR'), validateLoanIdParameter, LoanController.getLoanById);
+router.put('/:id/accept', authorize('INSTRUCTOR'), validateLoanIdParameter, LoanController.acceptLoanInventory);</code></pre>
+    <p class="note">El <code>guardaId</code> se toma de <code>req.user.id</code>, nunca del body. El token dura 900 segundos y el secreto debe tener al menos 32 bytes.</p>
+    <h2>Simulador RBAC</h2>
+    <div class="sim-row"><label class="field">Rol <select id="rbacRole"><option value="SIN_TOKEN">Sin token</option><option value="ADMIN">ADMIN</option><option value="GUARDA" selected>GUARDA</option><option value="INSTRUCTOR">INSTRUCTOR</option></select></label></div>
+    <div class="sim-actions">
+      <button class="btn small" type="button" data-rbac="create">POST /loans</button>
+      <button class="btn small" type="button" data-rbac="search">GET /loans/search</button>
+      <button class="btn small" type="button" data-rbac="get">GET /loans/:id</button>
+      <button class="btn small" type="button" data-rbac="accept">PUT /loans/:id/accept</button>
+    </div>
+    <pre class="terminal" id="rbacOutput">Selecciona un rol y una acción para simular la respuesta.</pre>
+    <div class="quiz" data-explanation="401 = no hay identidad válida; 403 = identidad válida sin permiso.">
+      <p class="quiz-question"><strong>1.</strong> ¿Diferencia entre 401 y 403?</p>
+      <label class="option"><input type="radio" name="s6q1" data-correct="true"> 401 no autenticado; 403 autenticado sin permiso</label>
+      <label class="option"><input type="radio" name="s6q1"> 401 sin permiso; 403 sin token</label>
+      <label class="option"><input type="radio" name="s6q1"> Son iguales</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="Tomar guardaId del body permitiría suplantar a otro guarda; debe salir de req.user.id.">
+      <p class="quiz-question"><strong>2.</strong> ¿De dónde sale <code>guardaId</code> en S6?</p>
+      <label class="option"><input type="radio" name="s6q2"> Del body</label>
+      <label class="option"><input type="radio" name="s6q2" data-correct="true"> De req.user.id</label>
+      <label class="option"><input type="radio" name="s6q2"> De PostgreSQL</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+    <div class="quiz" data-explanation="El token expira en 900 segundos (15 minutos) y no hay refresh token implementado.">
+      <p class="quiz-question"><strong>3.</strong> ¿Cuánto dura el token?</p>
+      <label class="option"><input type="radio" name="s6q3"> 60 segundos</label>
+      <label class="option"><input type="radio" name="s6q3" data-correct="true"> 900 segundos</label>
+      <label class="option"><input type="radio" name="s6q3"> 24 horas</label>
+      <div class="quiz-actions"><button class="btn small quiz-check" type="button">Revisar</button><button class="btn ghost small quiz-reset" type="button">Reintentar</button></div>
+      <div class="quiz-feedback" role="status"></div>
+    </div>
+  </section>
+
+  <section class="module" id="verificar">
+    <span class="eyebrow">Verificación</span>
+    <h1>¿Cómo sé si todo funciona?</h1>
+    <p class="lead">Prueba cada sesión en su propia rama, con su build y su respuesta esperada. Si una sesión falla, no sigas a la siguiente: corrige esa rama primero.</p>
+    <div class="note"><strong>Si el problema es PostgreSQL:</strong> usa el apartado <a href="#basedatos">Base de datos · PostgreSQL</a>, que tiene el paso a paso completo para abrir, crear, cargar y verificar la base.</div>
+    <div class="note"><strong>Antes de empezar:</strong> detén el servidor con <code>Ctrl+C</code> al cambiar de rama; usa PostgreSQL encendido para S5 y S6; y recuerda que las guías locales pueden aparecer como archivos sin trackear.</div>
+    <div class="note"><strong>La raíz no es una página:</strong> <code>GET http://localhost:5000/</code> devuelve 404 a propósito porque es una API. La prueba correcta es <code>http://localhost:5000/api/v1/health</code>.</div>
+    <h2>Checklist de 30 segundos</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Revisión</th><th>Comando</th><th>Señal de que está bien</th></tr></thead>
+      <tbody>
+        <tr><td>Rama correcta</td><td><code>git branch --show-current</code></td><td>Coincide con la sesión que vas a exponer</td></tr>
+        <tr><td>Commit correcto</td><td><code>git log -1 --oneline</code></td><td>Coincide con la ficha de la sesión</td></tr>
+        <tr><td>Sin cambios raros</td><td><code>git status --short</code></td><td>Vacío o solo las guías locales</td></tr>
+        <tr><td>Dependencias</td><td><code>npm install</code></td><td>Termina sin errores</td></tr>
+        <tr><td>Compilación</td><td><code>npm run build</code> (solo S2, S3, S4, S5 y S6)</td><td>Sale sin errores y crea <code>dist</code></td></tr>
+        <tr><td>Servidor</td><td><code>npm run dev</code></td><td>Escucha en <code>http://localhost:5000</code></td></tr>
+      </tbody>
+    </table></div>
+    <h2>Pruebas que suelen confundir</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lo que haces</th><th>Método</th><th>Resultado esperado</th></tr></thead>
+      <tbody>
+        <tr><td>Abrir <code>http://localhost:5000/</code></td><td>GET</td><td>404 con “Ruta no encontrada”. Es correcto: no hay página raíz y no es un error 500.</td></tr>
+        <tr><td>Abrir <code>/api/v1/health</code></td><td>GET</td><td>200 con <code>status: success</code>.</td></tr>
+        <tr><td>Abrir <code>/api/v1/auth/login</code> en el navegador</td><td>GET</td><td>404. El login solo acepta POST, no GET.</td></tr>
+        <tr><td>Enviar login desde Postman o curl</td><td>POST</td><td>200 con <code>accessToken</code>, <code>expiresIn</code> y <code>user</code>.</td></tr>
+        <tr><td>Consultar <code>/api/v1/auth/me</code> con Bearer</td><td>GET</td><td>200 con id, email y rol.</td></tr>
+        <tr><td>Consultar <code>/api/v1/loans/search</code> con Bearer</td><td>GET</td><td>200 con los préstamos permitidos por el rol.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><strong>Comando exacto:</strong> para compilar escribe solo <code>npm run build</code>. No agregues “en S2–S6”: esas siglas son una explicación de la guía, no parte del comando. Si las agregas, <code>tsc</code> responde TS5112.</p>
+    <h2>La respuesta del login viene envuelta</h2>
+    <p>El login no devuelve el token en la raíz; viene dentro de <code>data</code>:</p>
+<pre><code>{
+  "success": true,
+  "data": {
+    "accessToken": "eyJ...",
+    "expiresIn": 900,
+    "user": { "id": "...", "email": "...", "rol": "GUARDA" }
+  }
+}</code></pre>
+    <p class="note">En PowerShell usa <code>$login.data.accessToken</code>, no <code>$login.accessToken</code>. En Postman copia el valor de <code>data.accessToken</code> y envíalo como <code>Authorization: Bearer &lt;token&gt;</code>.</p>
+    <h2>Qué probar en cada sesión</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Sesión</th><th>Rama</th><th>Prueba mínima</th><th>Funciona si…</th></tr></thead>
+      <tbody>
+        <tr><td>S1</td><td><code>main</code></td><td><code>GET /api/v1/health</code></td><td>Responde 200 con <code>status: success</code></td></tr>
+        <tr><td>S2</td><td><code>feat/migracion-typescript</code></td><td><code>npm run build</code> y <code>npm start</code></td><td>Genera <code>dist/server.js</code> y responde health</td></tr>
+        <tr><td>S3</td><td><code>configuracion-middlewares</code></td><td>Body inválido y ruta inexistente</td><td>Devuelve 400 controlado y 404 JSON</td></tr>
+        <tr><td>S4</td><td><code>feat/capa-servicios</code></td><td>Crear, buscar, ver y aceptar</td><td>201/200/200/200 y 409 al repetir accept</td></tr>
+        <tr><td>S5</td><td><code>feat/persistencia-prisma</code></td><td>Crear y aceptar contra PostgreSQL</td><td>Filas en la BD y errores FK/CHECK en 400</td></tr>
+        <tr><td>S6</td><td><code>feat/autenticacion_roles_rbac</code></td><td>Login, me, RBAC y accept</td><td>200/401/403/409 según corresponda</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Comandos por sesión</h2>
+    <div class="grid">
+      <article class="card"><h3>S1 · main</h3><p><code>git switch main</code><br><code>npm install</code><br><code>npm run dev</code><br>Prueba: <code>GET /api/v1/health</code></p></article>
+      <article class="card"><h3>S2 · TypeScript</h3><p><code>git switch feat/migracion-typescript</code><br><code>npm install</code><br><code>npm run build</code><br><code>npm start</code></p></article>
+      <article class="card"><h3>S3 · Middlewares</h3><p><code>git switch configuracion-middlewares</code><br><code>npm install</code><br><code>npm run build</code><br><code>npm run dev</code></p></article>
+      <article class="card"><h3>S4 · Servicios</h3><p><code>git switch feat/capa-servicios</code><br><code>npm install</code><br><code>npm run dev</code><br>Crear → buscar → ver → aceptar</p></article>
+      <article class="card"><h3>S5 · Prisma</h3><p><code>git switch feat/persistencia-prisma</code><br><code>npm install</code><br><code>npm run db:generate</code><br><code>npm run build</code><br><code>npm run dev</code></p></article>
+      <article class="card"><h3>S6 · JWT + RBAC</h3><p><code>git switch feat/autenticacion_roles_rbac</code><br><code>npm install</code><br><code>npm run dev</code><br>Login → token → me → RBAC</p></article>
+    </div>
+    <h2>Probar todo en Thunder Client</h2>
+    <p class="note">La colección ya trae escritos <code>http://localhost:5000</code>, la sala, el instructor y el guarda. No necesitas environment para eso; el environment solo sirve para guardar los tokens.</p>
+    <ol class="steps">
+      <li><strong>Importa la colección:</strong> Thunder Client → pestaña <strong>Collections</strong> → icono <strong>⋮</strong> → <strong>Import</strong> → elige <code>ControlLabs_S1-S6.postman_collection.json</code>. Si ves “no collections available”, igual usa el menú <strong>⋮</strong>.</li>
+      <li><strong>Borra la colección anterior si ya la habías importado:</strong> la nueva versión trae las URLs directas y no depende de <code>{{baseUrl}}</code>.</li>
+      <li><strong>Tokens:</strong> ejecuta primero los tres <strong>Login</strong> de S6. Cada login guarda su token automáticamente en <code>tokenAdmin</code>, <code>tokenGuarda</code> o <code>tokenInstructor</code>. Si tu versión no ejecuta ese script, copia <code>data.accessToken</code> y reemplaza el placeholder del header; también puedes importar <code>ControlLabs_ThunderClient_Environment.json</code> desde <strong>Env → ⋮ → Import Env</strong>.</li>
+      <li><strong>Prueba por carpeta:</strong> cambia a la rama de esa carpeta, arranca el servidor y envía las solicitudes en orden. S1 solo health; S2 y S3 esperan 501 en los controladores; S4 usa memoria; S5 usa PostgreSQL; S6 prueba login y RBAC.</li>
+      <li><strong>Préstamos:</strong> las rutas usan el id <code>1</code>. Si el préstamo creado tiene otro id, cambia ese <code>1</code> en la URL. En S6 el <code>guardaId</code> no se envía: sale del token GUARDA.</li>
+    </ol>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dato</th><th>Valor</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>URL base</td><td><code>http://localhost:5000</code></td><td>Ya está escrita en cada solicitud</td></tr>
+        <tr><td><code>roomId</code></td><td><code>a2997412-8471-49c9-9109-960428677bdf</code></td><td>Sala 301 del seed, ya escrita en los bodies</td></tr>
+        <tr><td><code>instructorId</code></td><td><code>c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33</code></td><td>Instructor del seed, ya escrito en los bodies</td></tr>
+        <tr><td><code>guardaId</code></td><td><code>b1eebc99-9c0b-4ef8-bb6d-6bb9bd380b22</code></td><td>Guarda del seed, ya escrito donde se necesita</td></tr>
+        <tr><td><code>loanId</code></td><td><code>1</code></td><td>Id por defecto en las URLs; cámbialo si tu préstamo tiene otro id</td></tr>
+        <tr><td><code>tokenAdmin</code>, <code>tokenGuarda</code>, <code>tokenInstructor</code></td><td>Vacío</td><td>Tokens del login para las rutas protegidas</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">La colección no crea usuarios ni salas. Si tu base cambió, reemplaza los UUID escritos en los bodies. En S6 el <code>guardaId</code> sale del token GUARDA.</p>
+    <h2>Matriz de respuestas esperadas</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Código</th><th>Cuándo aparece</th><th>Cómo comprobarlo</th></tr></thead>
+      <tbody>
+        <tr><td>200</td><td>Health, login, me, search, get o accept correcto</td><td>Respuesta JSON con <code>success</code> o datos</td></tr>
+        <tr><td>201</td><td>Préstamo creado por GUARDA</td><td><code>POST /api/v1/loans</code> con token GUARDA</td></tr>
+        <tr><td>400</td><td>Body inválido, UUID malo, FK inexistente o CHECK violado</td><td>Prueba <code>numeroPc: 0</code> o un UUID que no exista</td></tr>
+        <tr><td>401</td><td>Sin token, token inválido o expirado</td><td>Llama una ruta protegida sin <code>Authorization</code></td></tr>
+        <tr><td>403</td><td>Rol incorrecto, no asignado o recurso ajeno</td><td>Crea con INSTRUCTOR o acepta con GUARDA</td></tr>
+        <tr><td>404</td><td>Ruta inexistente o préstamo inexistente</td><td>Consulta <code>/api/v1/no-existe</code> o un id inexistente</td></tr>
+        <tr><td>409</td><td>Préstamo duplicado o accept repetido</td><td>Acepta dos veces el mismo préstamo</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Si algo falla</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr></thead>
+      <tbody>
+        <tr><td><code>EADDRINUSE</code></td><td>Puerto 5000 ocupado</td><td>Detén el otro servidor o cambia <code>PORT</code></td></tr>
+        <tr><td><code>ECONNREFUSED</code> o P1001</td><td>PostgreSQL apagado o datos de conexión mal</td><td>Enciende PostgreSQL y revisa <code>PG*</code></td></tr>
+        <tr><td>P3005</td><td>Base sin baseline de migraciones</td><td>Aplica el parche SQL de S6</td></tr>
+        <tr><td>No encuentra <code>dist/server.js</code></td><td>Build falló o rama equivocada</td><td>Verifica <code>rootDir</code> y ejecuta <code>npm run build</code></td></tr>
+        <tr><td>Todo devuelve 404</td><td>El 404 está antes de las rutas</td><td>Mueve el 404 después de las rutas</td></tr>
+        <tr><td>401 inesperado</td><td>Falta Bearer o el token expiró</td><td>Haz login de nuevo y usa el token nuevo</td></tr>
+        <tr><td>403 inesperado</td><td>Rol equivocado o préstamo no asignado</td><td>Usa el rol y el usuario correctos</td></tr>
+        <tr><td>Error de <code>JWT_SECRET</code></td><td>Falta o tiene menos de 32 bytes</td><td>Configura un secreto más largo en <code>.env</code></td></tr>
+        <tr><td><code>password_hash</code> nulo</td><td>Parche o usuarios demo sin hash</td><td>Aplica el parche y asigna hash bcrypt</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><strong>Regla final:</strong> si el health responde en S1–S5 y la matriz de S6 da 200/401/403/409 como se espera, el proyecto funciona y está listo para sustentar.</p>
+  </section>
+
+  <section class="module" id="pruebas">
+    <span class="eyebrow">PRUEBAS</span>
+    <h1>Pruebas paso a paso: Sesión 1 a Sesión 6</h1>
+    <p class="lead">Cada prueba se ejecuta en su propia rama. El orden siempre es: cambiar de rama, confirmar la rama, instalar dependencias, compilar si la sesión lo necesita, arrancar el servidor y al final ejecutar la solicitud. Antes de pasar a otra sesión detén el servidor con <code>Ctrl+C</code>.</p>
+    <div class="note"><strong>Regla de oro:</strong> una sesión = una rama = un servidor. Si una prueba devuelve “Ruta no encontrada”, primero ejecuta <code>git branch --show-current</code>: probablemente estás en la rama de otra sesión.</div>
+    <div class="note"><strong>Terminal:</strong> ejecuta los comandos desde la carpeta <code>control-labs-api</code>. En PowerShell usa <code>curl.exe</code>, no <code>curl</code>, porque <code>curl</code> es un alias de <code>Invoke-WebRequest</code>.</div>
+
+    <div class="tests">
+      <article class="test-card">
+        <h3>PRUEBA SESIÓN 1</h3>
+        <div class="test-tags"><span class="pill">Rama: main</span><span class="pill">Commit: 4546501</span><span class="pill">JavaScript</span><span class="pill">Sin tokens</span></div>
+        <p><strong>Qué hace esta prueba:</strong> levanta la API base en JavaScript, lee el puerto desde <code>.env</code> y expone el health check. No hay login ni rutas protegidas.</p>
+        <p><strong>Qué ejecutar primero:</strong> cambia a <code>main</code>, confirma la rama, instala dependencias y al final arranca con <code>npm run dev</code>. En S1 no ejecutes <code>npm run build</code>.</p>
+        <pre><code>git switch main
+git branch --show-current
+npm install
+# Crea .env con PORT=5000 si todavía no existe
+npm run dev</code></pre>
+        <p><strong>Prueba en otra terminal:</strong></p>
+        <pre><code>curl.exe -i http://localhost:5000/api/v1/health</code></pre>
+        <p class="expect"><strong>Esperado:</strong> HTTP 200 y JSON con <code>"status":"success"</code>. <code>GET /</code> debe dar 404; eso también es correcto.</p>
+      </article>
+
+      <article class="test-card">
+        <h3>PRUEBA SESIÓN 2</h3>
+        <div class="test-tags"><span class="pill">Rama: feat/migracion-typescript</span><span class="pill">Commit: c45be90</span><span class="pill">TypeScript</span><span class="pill">Sin tokens</span></div>
+        <p><strong>Qué hace esta prueba:</strong> migra el proyecto a TypeScript, separa <code>src/app.ts</code> y <code>src/server.ts</code> y deja los controladores de usuarios, ambientes, equipos y préstamos en 501.</p>
+        <p><strong>Qué ejecutar primero:</strong> cambia de rama, instala, compila y solo después inicia. <code>npm start</code> necesita que <code>npm run build</code> haya creado <code>dist/server.js</code>.</p>
+        <pre><code>git switch feat/migracion-typescript
+git branch --show-current
+npm install
+npm run build
+npm start</code></pre>
+        <p><strong>Pruebas mínimas:</strong></p>
+        <pre><code>curl.exe -i http://localhost:5000/api/v1/health
+curl.exe -i http://localhost:5000/api/v1/users
+curl.exe -i http://localhost:5000/api/v1/environments
+curl.exe -i http://localhost:5000/api/v1/equipment
+curl.exe -i http://localhost:5000/api/v1/loans/search</code></pre>
+        <p class="expect"><strong>Esperado:</strong> health 200; las otras cuatro rutas 501 con <code>success:false</code> y mensaje de “todavía no está implementado”.</p>
+        <div class="note"><strong>El error que te salió:</strong> si <code>/api/v1/users</code> responde 404 con “Ruta no encontrada”, estás apuntando al servidor de S6. Cambia a esta rama y reinicia el servidor antes de repetir la prueba.</div>
+      </article>
+
+      <article class="test-card">
+        <h3>PRUEBA SESIÓN 3</h3>
+        <div class="test-tags"><span class="pill">Rama: configuracion-middlewares</span><span class="pill">Commit: b25b652</span><span class="pill">server.ts en la raíz</span><span class="pill">Sin tokens</span></div>
+        <p><strong>Qué hace esta prueba:</strong> agrega CORS, logger, parser JSON, validación del body, ruta 404 y manejador global de errores. En esta rama el arranque está en <code>server.ts</code>, no en <code>src/server.ts</code>.</p>
+        <p><strong>Qué ejecutar primero:</strong> entra a la rama, instala, compila y arranca. No mezcles esta estructura con S2, S4, S5 o S6.</p>
+        <pre><code>git switch configuracion-middlewares
+git branch --show-current
+npm install
+npm run build
+npm run dev</code></pre>
+        <p><strong>Pruebas mínimas:</strong></p>
+        <pre><code>curl.exe -i http://localhost:5000/api/v1/health
+curl.exe -i -X POST http://localhost:5000/api/v1/loans -H "Content-Type: application/json" -d '{}'
+curl.exe -i -X POST http://localhost:5000/api/v1/loans -H "Content-Type: application/json" -d '{"aula":"Sala 301","numeroPC":5,"nombreGuardaEntrega":"Alberto Guarda","instructorRecibe":"Diana Instructor"}'
+curl.exe -i http://localhost:5000/api/v1/no-existe</code></pre>
+        <p class="expect"><strong>Esperado:</strong> health 200; body vacío 400 controlado; body válido 501 porque la lógica aún no está implementada; ruta inexistente 404 con JSON.</p>
+      </article>
+
+      <article class="test-card">
+        <h3>PRUEBA SESIÓN 4</h3>
+        <div class="test-tags"><span class="pill">Rama: feat/capa-servicios</span><span class="pill">Commit: 760eb3a</span><span class="pill">Memoria</span><span class="pill">Sin tokens</span></div>
+        <p><strong>Qué hace esta prueba:</strong> implementa la capa de servicios y un repositorio en memoria. Permite crear, buscar, ver y aceptar préstamos sin base de datos.</p>
+        <p><strong>Qué ejecutar primero:</strong> entra a la rama, instala, compila y arranca. Después prueba en este orden: crear, buscar, ver y aceptar.</p>
+        <pre><code>git switch feat/capa-servicios
+git branch --show-current
+npm install
+npm run build
+npm run dev</code></pre>
+        <p><strong>Pruebas en orden:</strong></p>
+        <pre><code>curl.exe -i -X POST http://localhost:5000/api/v1/loans -H "Content-Type: application/json" -d '{"roomId":"a2997412-8471-49c9-9109-960428677bdf","instructorId":"c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33","guardaId":"b1eebc99-9c0b-4ef8-bb6d-6bb9bd380b22","numeroPc":5}'
+curl.exe -i http://localhost:5000/api/v1/loans/search
+curl.exe -i http://localhost:5000/api/v1/loans/1
+curl.exe -i -X PUT http://localhost:5000/api/v1/loans/1/accept
+curl.exe -i -X PUT http://localhost:5000/api/v1/loans/1/accept
+curl.exe -i -X POST http://localhost:5000/api/v1/loans -H "Content-Type: application/json" -d '{"roomId":"a2997412-8471-49c9-9109-960428677bdf","instructorId":"c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33","guardaId":"b1eebc99-9c0b-4ef8-bb6d-6bb9bd380b22","numeroPc":0}'</code></pre>
+        <p class="expect"><strong>Esperado:</strong> crear 201; buscar 200; ver 200; primer accept 200; segundo accept 409; <code>numeroPc:0</code> 400. Si el préstamo creado no es id 1, usa el id que devolvió el POST.</p>
+      </article>
+
+      <article class="test-card">
+        <h3>PRUEBA SESIÓN 5</h3>
+        <div class="test-tags"><span class="pill">Rama: feat/persistencia-prisma</span><span class="pill">Commit: 1bc9d84</span><span class="pill">PostgreSQL</span><span class="pill">Sin tokens</span></div>
+        <p><strong>Qué hace esta prueba:</strong> reemplaza la memoria por PostgreSQL usando Prisma. Necesita PostgreSQL encendido, la base <code>controllabs</code>, un <code>.env</code> con credenciales y <code>prisma generate</code> antes de compilar.</p>
+        <p><strong>Qué ejecutar primero:</strong> rama, instalar, generar Prisma, compilar y arrancar. Si Prisma no está generado, el build o el servidor fallan.</p>
+        <pre><code>git switch feat/persistencia-prisma
+git branch --show-current
+npm install
+npm run db:generate
+npm run build
+npm run dev</code></pre>
+        <p><strong>Pruebas en orden:</strong></p>
+        <pre><code>curl.exe -i -X POST http://localhost:5000/api/v1/loans -H "Content-Type: application/json" -d '{"roomId":"a2997412-8471-49c9-9109-960428677bdf","instructorId":"c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33","guardaId":"b1eebc99-9c0b-4ef8-bb6d-6bb9bd380b22","numeroPc":5}'
+curl.exe -i http://localhost:5000/api/v1/loans/search
+curl.exe -i http://localhost:5000/api/v1/loans/1
+curl.exe -i -X PUT http://localhost:5000/api/v1/loans/1/accept
+curl.exe -i -X PUT http://localhost:5000/api/v1/loans/1/accept
+curl.exe -i http://localhost:5000/api/v1/loans/abc
+curl.exe -i -X POST http://localhost:5000/api/v1/loans -H "Content-Type: application/json" -d '{"roomId":"00000000-0000-4000-8000-000000000000","instructorId":"c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33","guardaId":"b1eebc99-9c0b-4ef8-bb6d-6bb9bd380b22","numeroPc":5}'</code></pre>
+        <p class="expect"><strong>Esperado:</strong> crear 201; buscar 200; ver 200; aceptar 200; repetir accept 409; id <code>abc</code> 400; FK inexistente 400. Confirma también las filas en PostgreSQL.</p>
+      </article>
+
+      <article class="test-card">
+        <h3>PRUEBA SESIÓN 6</h3>
+        <div class="test-tags"><span class="pill">Rama: feat/autenticacion_roles_rbac</span><span class="pill">Commit: 264bb44</span><span class="pill">JWT</span><span class="pill">RBAC</span></div>
+        <p><strong>Qué hace esta prueba:</strong> agrega login con JWT y permisos por rol. Primero se hace login para obtener un token; después se envía <code>Authorization: Bearer</code>. Sin token es 401; rol incorrecto es 403.</p>
+        <p><strong>Qué ejecutar primero:</strong> rama, instalar, generar Prisma, compilar y arrancar. Después haz el login de GUARDA antes de probar rutas protegidas.</p>
+        <pre><code>git switch feat/autenticacion_roles_rbac
+git branch --show-current
+npm install
+npm run db:generate
+npm run build
+npm run dev</code></pre>
+        <p><strong>Primero login GUARDA y guarda el token:</strong></p>
+        <pre><code>$login = Invoke-RestMethod -Method Post -Uri "http://localhost:5000/api/v1/auth/login" -ContentType "application/json" -Body '{"email":"guarda.seguridad@sena.edu.co","password":"Control1234"}'
+$token = $login.data.accessToken
+Invoke-RestMethod "http://localhost:5000/api/v1/auth/me" -Headers @{ Authorization = "Bearer $token" }</code></pre>
+        <p><strong>Luego prueba la matriz RBAC:</strong> repite el login con <code>admin.sena@sena.edu.co</code> y <code>instructor.ti@sena.edu.co</code> (misma contraseña <code>Control1234</code>) y usa cada token en sus rutas.</p>
+        <ul class="steps">
+          <li>Sin token en <code>/api/v1/auth/me</code> o <code>/api/v1/loans/search</code> → 401.</li>
+          <li>ADMIN intenta crear préstamo → 403.</li>
+          <li>GUARDA crea préstamo → 201.</li>
+          <li>GUARDA intenta aceptar → 403.</li>
+          <li>INSTRUCTOR asignado acepta → 200.</li>
+          <li>Aceptar otra vez el mismo préstamo → 409.</li>
+        </ul>
+        <p class="expect"><strong>Esperado:</strong> login 200 con <code>data.accessToken</code>; me 200; rutas protegidas 200/401/403/409 según la matriz. El token dura 900 segundos: si aparece 401, vuelve a hacer login. En Thunder Client ejecuta primero los tres Login de S6.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="module" id="basedatos">
+    <span class="eyebrow">BASE DE DATOS</span>
+    <h1>PostgreSQL: cómo abrirla, crearla y cargarla</h1>
+    <p class="lead">Las pruebas S5 y S6 necesitan PostgreSQL. La base se llama <code>controllabs</code>, el esquema se carga con <code>bd.sql</code> y la aplicación se conecta usando las variables <code>PG*</code> del archivo <code>.env</code>.</p>
+    <div class="note"><strong>Orden correcto:</strong> 1) inicia PostgreSQL; 2) crea la base si no existe; 3) carga <code>bd.sql</code>; 4) configura <code>.env</code>; 5) aplica el parche de contraseñas de S6; 6) ejecuta <code>npm run db:generate</code> y arranca la API.</div>
+
+    <h2>Checklist de base de datos</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Revisión</th><th>Cómo comprobarla</th><th>Señal de que está bien</th></tr></thead>
+      <tbody>
+        <tr><td>Servicio de PostgreSQL activo</td><td><code>Get-Service *postgres*</code></td><td>Estado <code>Running</code></td></tr>
+        <tr><td>Base creada</td><td><code>\l</code> dentro de psql</td><td>Aparece <code>controllabs</code></td></tr>
+        <tr><td>Tablas cargadas</td><td><code>\dt</code> dentro de <code>controllabs</code></td><td>Aparecen 5 tablas</td></tr>
+        <tr><td>Variables correctas</td><td><code>npm run db:generate</code></td><td>Termina sin errores de conexión</td></tr>
+        <tr><td>Usuarios demo</td><td><code>SELECT email, rol FROM users;</code></td><td>3 filas: ADMIN, GUARDA e INSTRUCTOR</td></tr>
+        <tr><td>Contraseñas S6</td><td><code>SELECT email, password_hash IS NOT NULL FROM users;</code></td><td><code>true</code> en los tres usuarios</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Mapa de la base</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tabla</th><th>Para qué sirve</th><th>Qué contiene</th></tr></thead>
+      <tbody>
+        <tr><td><code>users</code></td><td>Autenticación y roles</td><td>ADMIN, GUARDA e INSTRUCTOR con su <code>password_hash</code></td></tr>
+        <tr><td><code>rooms</code></td><td>Ambientes o salas</td><td>Salas 301 a 510, bloque, capacidad y estado</td></tr>
+        <tr><td><code>equipment</code></td><td>Inventario</td><td>Computadores, mouse, teclado, cargador, televisor y control</td></tr>
+        <tr><td><code>loans</code></td><td>Préstamos</td><td>Sala, instructor, guarda, número de PC y estado</td></tr>
+        <tr><td><code>incidents</code></td><td>Novedades</td><td>Equipo afectado, reportante, prioridad y estado</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Datos que debes colocar</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Dato</th><th>Variable</th><th>Qué colocar</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Nombre de la base</td><td><code>PGDATABASE</code></td><td>Nombre exacto de la base</td><td><code>controllabs</code></td></tr>
+        <tr><td>Host</td><td><code>PGHOST</code></td><td>Servidor de PostgreSQL</td><td><code>localhost</code></td></tr>
+        <tr><td>Puerto</td><td><code>PGPORT</code></td><td>Puerto de PostgreSQL</td><td><code>5432</code></td></tr>
+        <tr><td>Usuario</td><td><code>PGUSER</code></td><td>Usuario de PostgreSQL</td><td><code>postgres</code></td></tr>
+        <tr><td>Contraseña</td><td><code>PGPASSWORD</code></td><td>La que definiste al instalar PostgreSQL</td><td><code>TU_PASSWORD_LOCAL</code></td></tr>
+        <tr><td>Esquema</td><td><code>PGSCHEMA</code></td><td>Esquema donde están las tablas</td><td><code>public</code></td></tr>
+        <tr><td>Secreto JWT</td><td><code>JWT_SECRET</code></td><td>Texto de 32 bytes o más para S6</td><td><code>CAMBIA_ESTE_SECRETO_POR_UNO_DE_32_BYTES_O_MAS</code></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>1. Abrir PostgreSQL en la terminal</h2>
+    <p>Si <code>psql</code> no está en el PATH, usa la ruta completa. En PowerShell el operador <code>&amp;</code> permite ejecutar rutas con espacios:</p>
+    <pre><code>&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres</code></pre>
+    <p>Escribe la contraseña del usuario <code>postgres</code>. Si ya tienes <code>psql</code> en el PATH, también sirve:</p>
+    <pre><code>psql -U postgres</code></pre>
+    <p>Dentro de PostgreSQL puedes usar <code>\l</code> para listar bases, <code>\dt</code> para listar tablas, <code>\d users</code> para ver columnas y <code>\q</code> para salir.</p>
+
+    <h2>2. Crear la base de datos (solo si no existe)</h2>
+    <p>El nombre que debes colocar es <code>controllabs</code>:</p>
+    <pre><code>&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -c "CREATE DATABASE controllabs;"</code></pre>
+    <p>Si responde que la base ya existe, no pasa nada: continúa con el paso 3. No crees otra base con otro nombre.</p>
+
+    <h2>3. Abrir la base controllabs</h2>
+    <pre><code>&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d controllabs</code></pre>
+    <p>Verifica que estás dentro de la base correcta y revisa si ya tiene tablas:</p>
+    <pre><code>SELECT current_database(), current_user;
+\dt</code></pre>
+    <p class="expect"><strong>Esperado:</strong> <code>controllabs</code> como base actual y <code>postgres</code> como usuario. Si <code>\dt</code> no muestra tablas, carga el paso 4.</p>
+
+    <h2>4. Cargar tablas, índices y datos de prueba</h2>
+    <p>Desde la raíz del proyecto, ejecuta el archivo <code>bd.sql</code>:</p>
+    <pre><code>&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d controllabs -f .\bd.sql</code></pre>
+    <div class="note"><strong>No lo ejecutes dos veces:</strong> <code>bd.sql</code> crea usuarios, salas, equipos, préstamos y novedades con correos, placas y nombres únicos. Si lo repites, el seed falla por datos duplicados.</div>
+
+    <h2>5. Verificar que la base quedó cargada</h2>
+    <pre><code>&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d controllabs -c "SELECT email, rol FROM users ORDER BY rol;"
+&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d controllabs -c "SELECT COUNT(*) AS salas FROM rooms;"
+&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d controllabs -c "SELECT COUNT(*) AS equipos FROM equipment;"</code></pre>
+    <p class="expect"><strong>Esperado:</strong> aparecen los usuarios ADMIN, GUARDA e INSTRUCTOR, además de un listado grande de salas y equipos. Las tablas principales son <code>users</code>, <code>rooms</code>, <code>equipment</code>, <code>loans</code> e <code>incidents</code>.</p>
+
+    <h2>6. Configurar el archivo .env</h2>
+    <p>Crea o edita <code>.env</code> en la raíz del proyecto con estos nombres:</p>
+    <pre><code>PORT=5000
+PGHOST=localhost
+PGPORT=5432
+PGDATABASE=controllabs
+PGUSER=postgres
+PGPASSWORD=TU_PASSWORD_LOCAL
+PGSCHEMA=public
+JWT_SECRET=CAMBIA_ESTE_SECRETO_POR_UNO_DE_32_BYTES_O_MAS</code></pre>
+    <div class="note"><strong>No escribas <code>DATABASE_URL</code>:</strong> la aplicación la construye automáticamente a partir de <code>PGHOST</code>, <code>PGPORT</code>, <code>PGDATABASE</code>, <code>PGUSER</code>, <code>PGPASSWORD</code> y <code>PGSCHEMA</code>. El archivo <code>.env</code> no se sube a Git.</div>
+
+    <h2>7. Aplicar el parche de contraseñas para S6</h2>
+    <p>El seed crea los usuarios sin <code>password_hash</code>. En la rama <code>feat/autenticacion_roles_rbac</code> ejecuta el parche:</p>
+    <pre><code>npx prisma db execute --schema prisma/schema.prisma --file prisma/patches/add_user_password_hash.sql
+npm run db:generate</code></pre>
+    <p>Luego asigna la contraseña de demostración <code>Control1234</code> a los tres usuarios. Este hash ya corresponde a esa contraseña:</p>
+    <pre><code>$sql = @'
+UPDATE users
+SET password_hash = '$2b$10$9TGzpMoCE26q5WNJR7BLHOYtro.0v77Yoebe8gdHj8jnNDPxlZIZ.'
+WHERE email IN (
+  'admin.sena@sena.edu.co',
+  'guarda.seguridad@sena.edu.co',
+  'instructor.ti@sena.edu.co'
+);
+'@
+&amp; "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d controllabs -c $sql</code></pre>
+    <div class="note"><strong>Importante:</strong> el bloque <code>@' ... '@</code> evita que PowerShell interprete los símbolos <code>$</code> del hash. Si prefieres pgAdmin, abre Query Tool y pega solo el bloque <code>UPDATE users ...</code>.</div>
+
+    <h2>8. Abrir la base con pgAdmin (opcional)</h2>
+    <ol class="steps">
+      <li><strong>Abre pgAdmin 4:</strong> inicia sesión con la contraseña maestra que configuraste.</li>
+      <li><strong>Conéctate al servidor:</strong> <code>Servers → PostgreSQL 18</code> e ingresa la contraseña del usuario <code>postgres</code>.</li>
+      <li><strong>Crea la base si no existe:</strong> clic derecho en <code>Databases → Create → Database</code> y escribe el nombre <code>controllabs</code>.</li>
+      <li><strong>Abre Query Tool:</strong> selecciona la base <code>controllabs → Tools → Query Tool</code>.</li>
+      <li><strong>Ejecuta el SQL:</strong> abre <code>bd.sql</code>, pega su contenido y presiona <code>F5</code>. Luego verifica con <code>SELECT * FROM users;</code>.</li>
+    </ol>
+    <h2>Si algo falla</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr></thead>
+      <tbody>
+        <tr><td><code>psql no se reconoce</code></td><td>La carpeta <code>bin</code> de PostgreSQL no está en el PATH</td><td>Usa la ruta completa <code>C:\Program Files\PostgreSQL\18\bin\psql.exe</code></td></tr>
+        <tr><td><code>password authentication failed</code></td><td>La contraseña de <code>postgres</code> no coincide</td><td>Escribe la misma contraseña que pusiste al instalar PostgreSQL y actualiza <code>PGPASSWORD</code></td></tr>
+        <tr><td><code>database "controllabs" does not exist</code></td><td>La base no se ha creado</td><td>Ejecuta el paso 2 con <code>CREATE DATABASE controllabs;</code></td></tr>
+        <tr><td><code>relation "users" does not exist</code></td><td><code>bd.sql</code> no se ha cargado</td><td>Ejecuta el paso 4 desde la raíz del proyecto</td></tr>
+        <tr><td><code>duplicate key value</code></td><td><code>bd.sql</code> se ejecutó dos veces</td><td>No lo repitas; si necesitas reiniciar, crea otra base o elimina y vuelve a crear <code>controllabs</code></td></tr>
+        <tr><td><code>ECONNREFUSED</code> o P1001</td><td>PostgreSQL está apagado o el puerto no es correcto</td><td>Inicia el servicio y revisa <code>PGHOST</code>, <code>PGPORT</code> y <code>PGPASSWORD</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="expect"><strong>Listo:</strong> si <code>\dt</code> muestra las cinco tablas y los usuarios existen, la base está abierta y cargada. Ahora vuelve a <strong>PRUEBA SESIÓN 5</strong> o <strong>PRUEBA SESIÓN 6</strong>.</p>
+  </section>
+
+  <section class="module" id="reto">
+    <div class="module-head"><div><span class="eyebrow">Cierre</span><h1>Reto final y repaso</h1><p class="lead">Responde el reto, voltea las tarjetas y marca el módulo cuando estés listo para sustentar.</p></div><button class="btn small" data-complete="reto" type="button">Marcar como completado</button></div>
+    <h2>Reto final</h2>
+    <form id="finalForm">
+      <fieldset class="final-q"><legend>1. ¿Qué corrigió S2 en tsconfig?</legend>
+        <label class="option"><input type="radio" name="f1" data-correct="true"> rootDir ./src e include src/**/*</label>
+        <label class="option"><input type="radio" name="f1"> Cambió PostgreSQL por MySQL</label>
+        <label class="option"><input type="radio" name="f1"> Eliminó Express</label>
+      </fieldset>
+      <fieldset class="final-q"><legend>2. ¿Qué import corrigió S3?</legend>
+        <label class="option"><input type="radio" name="f2"> El de JWT</label>
+        <label class="option"><input type="radio" name="f2" data-correct="true"> validateAmbiente a ../dtos/ambientes.dto</label>
+        <label class="option"><input type="radio" name="f2"> El de Prisma</label>
+      </fieldset>
+      <fieldset class="final-q"><legend>3. ¿Dónde va el 404?</legend>
+        <label class="option"><input type="radio" name="f3"> Antes de las rutas</label>
+        <label class="option"><input type="radio" name="f3" data-correct="true"> Después de las rutas y antes del error handler</label>
+        <label class="option"><input type="radio" name="f3"> Dentro del servicio</label>
+      </fieldset>
+      <fieldset class="final-q"><legend>4. ¿Qué rol crea préstamos?</legend>
+        <label class="option"><input type="radio" name="f4"> ADMIN</label>
+        <label class="option"><input type="radio" name="f4" data-correct="true"> GUARDA</label>
+        <label class="option"><input type="radio" name="f4"> INSTRUCTOR</label>
+      </fieldset>
+      <fieldset class="final-q"><legend>5. ¿Qué rol acepta préstamos?</legend>
+        <label class="option"><input type="radio" name="f5"> GUARDA</label>
+        <label class="option"><input type="radio" name="f5" data-correct="true"> INSTRUCTOR asignado</label>
+        <label class="option"><input type="radio" name="f5"> ADMIN</label>
+      </fieldset>
+      <fieldset class="final-q"><legend>6. Segunda aceptación del mismo préstamo</legend>
+        <label class="option"><input type="radio" name="f6"> 200</label>
+        <label class="option"><input type="radio" name="f6"> 404</label>
+        <label class="option"><input type="radio" name="f6" data-correct="true"> 409</label>
+      </fieldset>
+      <fieldset class="final-q"><legend>7. Token sin firma válida</legend>
+        <label class="option"><input type="radio" name="f7"> 200</label>
+        <label class="option"><input type="radio" name="f7" data-correct="true"> 401</label>
+        <label class="option"><input type="radio" name="f7"> 403</label>
+      </fieldset>
+      <fieldset class="final-q"><legend>8. Rama final de sustentación</legend>
+        <label class="option"><input type="radio" name="f8"> main</label>
+        <label class="option"><input type="radio" name="f8" data-correct="true"> feat/autenticacion_roles_rbac</label>
+        <label class="option"><input type="radio" name="f8"> configuracion-middlewares</label>
+      </fieldset>
+      <div class="quiz-actions"><button class="btn" type="submit">Calcular puntaje</button><button class="btn ghost" id="finalReset" type="button">Reintentar</button></div>
+      <div class="final-result" id="finalResult" role="status"></div>
+    </form>
+    <h2>Tarjetas de repaso</h2>
+    <div class="flash-grid">
+      <button class="flashcard" type="button" aria-pressed="false"><span class="flashcard-q">¿401 vs 403?</span><span class="flashcard-a">401: no autenticado. 403: autenticado sin permiso.</span></button>
+      <button class="flashcard" type="button" aria-pressed="false"><span class="flashcard-q">¿De dónde sale guardaId?</span><span class="flashcard-a">De req.user.id, nunca del body.</span></button>
+      <button class="flashcard" type="button" aria-pressed="false"><span class="flashcard-q">¿Qué hace @map?</span><span class="flashcard-a">Mapea una propiedad a una columna; @@map mapea la tabla.</span></button>
+      <button class="flashcard" type="button" aria-pressed="false"><span class="flashcard-q">¿Qué es P2003?</span><span class="flashcard-a">FK inexistente; se traduce a 400.</span></button>
+      <button class="flashcard" type="button" aria-pressed="false"><span class="flashcard-q">¿Qué corrigió S3?</span><span class="flashcard-a">Import de validateAmbiente, wiring de logger/errorHandler y orden del pipeline.</span></button>
+      <button class="flashcard" type="button" aria-pressed="false"><span class="flashcard-q">¿Qué limitación tiene el préstamo?</span><span class="flashcard-a">Guarda cantidad, no equipos individuales ni devoluciones.</span></button>
+    </div>
+    <p class="note">Pendientes honestos: usuarios/ambientes/equipos siguen en 501, no hay tests automatizados, no hay novedades ni devolución individual. S2 y S3 fueron corregidos y publicados.</p>
+  </section>
+
+  </div>
+</main>
+</div>
+<script>
+const studyModules = ['s1','s2','s3','s4','s5','s6','reto'];
+const moduleIds = ['inicio', 'pruebas', 'basedatos', 'verificar', ...studyModules];
+const keys = { progress: 'controllabs.progress.v1', theme: 'controllabs.theme.v1' };
+const store = {
+  get(key, fallback) {
+    try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+    catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+  }
+};
+let completed = new Set(store.get(keys.progress, []));
+
+function showModule(id) {
+  if (!moduleIds.includes(id)) id = 'inicio';
+  document.querySelectorAll('.module').forEach((module) => module.classList.toggle('active', module.id === id));
+  document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.target === id));
+  if (history.replaceState) history.replaceState(null, '', '#' + id);
+  document.body.classList.remove('nav-open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const done = studyModules.filter((id) => completed.has(id)).length;
+  const pct = Math.round((done / studyModules.length) * 100);
+  document.getElementById('progressLabel').textContent = pct + '%';
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done + ' de ' + studyModules.length + ' módulos';
+  document.querySelectorAll('[data-complete]').forEach((btn) => {
+    const isDone = completed.has(btn.dataset.complete);
+    btn.textContent = isDone ? 'Módulo completado' : 'Marcar como completado';
+    btn.classList.toggle('done', isDone);
+    btn.setAttribute('aria-pressed', String(isDone));
+  });
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    const isDone = completed.has(btn.dataset.target);
+    btn.classList.toggle('done', isDone);
+    const status = btn.querySelector('.nav-status');
+    if (status) status.textContent = isDone ? 'Completado' : '';
+  });
+}
+
+document.addEventListener('click', (event) => {
+  const nav = event.target.closest('.nav-btn');
+  if (nav) { showModule(nav.dataset.target); return; }
+  const complete = event.target.closest('[data-complete]');
+  if (complete) {
+    const id = complete.dataset.complete;
+    if (completed.has(id)) completed.delete(id); else completed.add(id);
+    store.set(keys.progress, [...completed]);
+    updateProgress();
+  }
+});
+
+document.querySelectorAll('.quiz').forEach((quiz) => {
+  const check = quiz.querySelector('.quiz-check');
+  const reset = quiz.querySelector('.quiz-reset');
+  const feedback = quiz.querySelector('.quiz-feedback');
+  if (!check || !reset || !feedback) return;
+  check.addEventListener('click', () => {
+    const inputs = [...quiz.querySelectorAll('input[type="radio"]')];
+    const selected = inputs.find((input) => input.checked);
+    quiz.querySelectorAll('.option').forEach((option) => option.classList.remove('correct', 'wrong'));
+    if (!selected) {
+      feedback.className = 'quiz-feedback warn show';
+      feedback.textContent = 'Selecciona una opción antes de revisar.';
+      return;
+    }
+    inputs.forEach((input) => {
+      if (input.dataset.correct === 'true') input.closest('.option').classList.add('correct');
+    });
+    if (selected.dataset.correct === 'true') {
+      feedback.className = 'quiz-feedback ok show';
+      feedback.textContent = 'Correcto. ' + (quiz.dataset.explanation || '');
+    } else {
+      selected.closest('.option').classList.add('wrong');
+      feedback.className = 'quiz-feedback bad show';
+      feedback.textContent = 'Incorrecto. ' + (quiz.dataset.explanation || 'Revisa el concepto.');
+    }
+  });
+  reset.addEventListener('click', () => {
+    quiz.querySelectorAll('input').forEach((input) => { input.checked = false; });
+    quiz.querySelectorAll('.option').forEach((option) => option.classList.remove('correct', 'wrong'));
+    feedback.className = 'quiz-feedback';
+    feedback.textContent = '';
+  });
+});
+
+const finalForm = document.getElementById('finalForm');
+if (finalForm) {
+  finalForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const questions = [...finalForm.querySelectorAll('.final-q')];
+    let score = 0;
+    questions.forEach((question) => {
+      const inputs = [...question.querySelectorAll('input[type="radio"]')];
+      const selected = inputs.find((input) => input.checked);
+      question.querySelectorAll('.option').forEach((option) => option.classList.remove('correct', 'wrong'));
+      inputs.forEach((input) => {
+        if (input.dataset.correct === 'true') input.closest('.option').classList.add('correct');
+      });
+      if (selected && selected.dataset.correct === 'true') score += 1;
+      else if (selected) selected.closest('.option').classList.add('wrong');
+    });
+    const pct = Math.round((score / questions.length) * 100);
+    const result = document.getElementById('finalResult');
+    const message = pct >= 80 ? 'Excelente. Estás listo para sustentar.' : pct >= 60 ? 'Vas bien. Repasa los módulos con error.' : 'Necesitas repasar. Vuelve a las sesiones y usa las tarjetas.';
+    result.className = 'final-result show ' + (pct >= 80 ? 'ok' : pct >= 60 ? 'warn' : 'bad');
+    result.textContent = 'Puntaje: ' + score + '/' + questions.length + ' (' + pct + '%). ' + message;
+  });
+  document.getElementById('finalReset').addEventListener('click', () => {
+    finalForm.querySelectorAll('input').forEach((input) => { input.checked = false; });
+    finalForm.querySelectorAll('.option').forEach((option) => option.classList.remove('correct', 'wrong'));
+    const result = document.getElementById('finalResult');
+    result.className = 'final-result';
+    result.textContent = '';
+  });
+}
+
+const rbacRole = document.getElementById('rbacRole');
+const rbacOutput = document.getElementById('rbacOutput');
+if (rbacRole && rbacOutput) {
+  const routes = {
+    create: { method: 'POST', path: '/api/v1/loans' },
+    search: { method: 'GET', path: '/api/v1/loans/search' },
+    get: { method: 'GET', path: '/api/v1/loans/:id' },
+    accept: { method: 'PUT', path: '/api/v1/loans/:id/accept' }
+  };
+  const forbidden = { success: false, error: 'No tienes permiso para realizar esta acción.' };
+  const responses = {
+    create: {
+      GUARDA: { status: 201, message: 'Préstamo creado; guardaId = req.user.id.', body: { success: true, data: { id: '42', estado: 'PENDIENTE_APROBACION', numeroPc: 5, guardaId: '<req.user.id>' } } },
+      ADMIN: { status: 403, message: forbidden.error, body: forbidden },
+      INSTRUCTOR: { status: 403, message: forbidden.error, body: forbidden }
+    },
+    search: {
+      ADMIN: { status: 200, message: 'Todos los préstamos.', body: { success: true, data: [{ id: '42' }, { id: '43' }], alcance: 'ADMIN: todos' } },
+      GUARDA: { status: 200, message: 'Solo los préstamos que generó este guarda.', body: { success: true, data: [{ id: '42' }], alcance: 'guardaId = req.user.id' } },
+      INSTRUCTOR: { status: 200, message: 'Solo los préstamos asignados a este instructor.', body: { success: true, data: [{ id: '43' }], alcance: 'instructorId = req.user.id' } }
+    },
+    get: {
+      ADMIN: { status: 200, message: 'Puede consultar cualquiera.', body: { success: true, data: { id: '42' } } },
+      GUARDA: { status: 200, message: 'Solo si el préstamo es suyo; si no, 403.', body: { success: true, data: { id: '42' } } },
+      INSTRUCTOR: { status: 200, message: 'Solo si está asignado a él; si no, 403.', body: { success: true, data: { id: '43' } } }
+    },
+    accept: {
+      INSTRUCTOR: { status: 200, message: 'Aceptado si está asignado a él y sigue pendiente.', body: { success: true, data: { id: '43', estado: 'APROBADO_Y_FIRMADO' } } },
+      ADMIN: { status: 403, message: forbidden.error, body: forbidden },
+      GUARDA: { status: 403, message: forbidden.error, body: forbidden }
+    }
+  };
+
+  function renderRbac(action) {
+    const role = rbacRole.value;
+    if (role === 'SIN_TOKEN') {
+      const body = { success: false, error: 'Se requiere un token Bearer válido.' };
+      rbacOutput.textContent = JSON.stringify({ status: 401, role: 'SIN TOKEN', request: routes[action].method + ' ' + routes[action].path, resultado: body.error, body }, null, 2);
+      rbacOutput.dataset.status = '401';
+      return;
+    }
+    const entry = responses[action][role];
+    rbacOutput.textContent = JSON.stringify({ status: entry.status, role, request: routes[action].method + ' ' + routes[action].path, resultado: entry.message, body: entry.body }, null, 2);
+    rbacOutput.dataset.status = String(entry.status);
+  }
+
+  document.querySelectorAll('[data-rbac]').forEach((btn) => btn.addEventListener('click', () => renderRbac(btn.dataset.rbac)));
+  rbacRole.addEventListener('change', () => {
+    rbacOutput.textContent = 'Selecciona una acción para simular la respuesta.';
+    delete rbacOutput.dataset.status;
+  });
+}
+
+document.querySelectorAll('pre').forEach((pre) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy-btn';
+  button.textContent = 'Copiar';
+  button.addEventListener('click', async () => {
+    const code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'Copiado';
+    } catch {
+      button.textContent = 'No disponible';
+    }
+    setTimeout(() => { button.textContent = 'Copiar'; }, 1500);
+  });
+  pre.appendChild(button);
+});
+
+document.querySelectorAll('.flashcard').forEach((card) => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+    card.setAttribute('aria-pressed', String(card.classList.contains('flipped')));
+  });
+});
+
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeBtn.textContent = theme === 'light' ? 'Modo oscuro' : 'Modo claro';
+  store.set(keys.theme, theme);
+}
+setTheme(store.get(keys.theme, 'dark'));
+themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.trim().toLowerCase();
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    const target = document.getElementById(btn.dataset.target);
+    const haystack = (btn.textContent + ' ' + (target ? target.textContent : '')).toLowerCase();
+    btn.hidden = query.length > 0 && !haystack.includes(query);
+  });
+});
+
+const menuBtn = document.getElementById('menuBtn');
+const scrim = document.getElementById('scrim');
+menuBtn.addEventListener('click', () => document.body.classList.toggle('nav-open'));
+scrim.addEventListener('click', () => document.body.classList.remove('nav-open'));
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('¿Reiniciar progreso, quizzes y reto final?')) return;
+  completed.clear();
+  store.set(keys.progress, []);
+  updateProgress();
+  document.querySelectorAll('.quiz').forEach((quiz) => {
+    quiz.querySelectorAll('input').forEach((input) => { input.checked = false; });
+    quiz.querySelectorAll('.option').forEach((option) => option.classList.remove('correct', 'wrong'));
+    const feedback = quiz.querySelector('.quiz-feedback');
+    if (feedback) { feedback.className = 'quiz-feedback'; feedback.textContent = ''; }
+  });
+  if (finalForm) {
+    finalForm.querySelectorAll('input').forEach((input) => { input.checked = false; });
+    finalForm.querySelectorAll('.option').forEach((option) => option.classList.remove('correct', 'wrong'));
+    const result = document.getElementById('finalResult');
+    if (result) { result.className = 'final-result'; result.textContent = ''; }
+  }
+});
+
+window.addEventListener('hashchange', () => showModule(location.hash.replace('#', '') || 'inicio'));
+updateProgress();
+showModule(location.hash.replace('#', '') || 'inicio');
+</script>
+</body>
+</html>

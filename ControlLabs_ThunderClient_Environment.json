@@ -1,0 +1,20 @@
+{
+  "clientName": "Thunder Client",
+  "environmentName": "ControlLabs Local",
+  "environmentId": "665d0ba8-3e64-4ed5-9982-ca0ec8db0513",
+  "dateExported": "2026-12-03T00:00:00.000Z",
+  "version": "1.2",
+  "global": false,
+  "local": false,
+  "ref": "controllabs-local",
+  "variables": [
+    { "name": "baseUrl", "value": "http://localhost:5000", "secret": false },
+    { "name": "roomId", "value": "a2997412-8471-49c9-9109-960428677bdf", "secret": false },
+    { "name": "instructorId", "value": "c2eebc99-9c0b-4ef8-bb6d-6bb9bd380c33", "secret": false },
+    { "name": "guardaId", "value": "b1eebc99-9c0b-4ef8-bb6d-6bb9bd380b22", "secret": false },
+    { "name": "loanId", "value": "1", "secret": false },
+    { "name": "tokenAdmin", "value": "", "secret": false },
+    { "name": "tokenGuarda", "value": "", "secret": false },
+    { "name": "tokenInstructor", "value": "", "secret": false }
+  ]
+}
